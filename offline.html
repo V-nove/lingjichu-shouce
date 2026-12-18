@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>零基础手册 · 从零开始，一步一步</title>
   <meta name="description" content="零基础电脑 + AI 教程。目标：把 AI 真正用起来——注册 API Key 接进工具，或开通月付费订阅，两条路都带你走通。">
-  <link rel="stylesheet" href="css/style.css?v=20261218f">
+  <link rel="stylesheet" href="css/style.css?v=20261218g">
 </head>
 <body>
   <header class="site-header">
@@ -2925,7 +2925,26 @@ window.WB = {
     "terminal-basics": [["不是 Windows", "#/article/linux-basics", "Linux 常用命令"]],
     "netdisk-advanced": [["没有会员 / 不想花钱", "#/article/netdisk-guide", "网盘怎么选"], ["没有公网 IP / VPS", "#/article/netdisk-guide", "网盘怎么选"]],
     "download-types": [["没有 VPN", "#/article/vpn-register", "VPN 怎么注册"], ["磁盘空间不够", "#/article/files-folders", "文件放哪儿"]],
-    "reinstall-windows": [["没有另一台电脑 / 不会备份", "#/article/netdisk-guide", "网盘与备份"]]
+    "reinstall-windows": [["没有另一台电脑 / 不会备份", "#/article/netdisk-guide", "网盘与备份"], ["没有 8GB 以上 U 盘", "#/article/netdisk-guide", "网盘与备份"]],
+    "edge-extensions": [["插件商店打不开", "#/article/edge-basics", "Edge 浏览器怎么用"], ["没有 Edge / 手机上装不了", "#/article/edge-basics", "Edge 浏览器怎么用"]],
+    "antivirus": [["不想装第三方杀毒", "#/article/safe-browsing", "安全上网"], ["没有管理员权限", "#/article/software-install", "软件安装"]],
+    "note-apps": [["不想注册 Notion", "#/article/office-basics", "办公基础"], ["没有手机/电脑同步条件", "#/article/phone-pc-transfer", "手机电脑传文件"]],
+    "email-google": [["没有 Gmail", "#/article/chatgpt-guide", "不用 Gmail 注册"], ["手机号收不到验证码", "#/article/account-recovery", "账号找回"]],
+    "ai-image-tools": [["电脑没有 NVIDIA 显卡", "#/article/pc-parts", "显卡与配置"], ["没有账号或免费额度用完", "#/article/first-ai", "先用免费 AI"]],
+    "ai-video-tools": [["电脑配置低", "#/article/slow-pc", "电脑很卡怎么办"], ["没有账号 / 额度用完", "#/article/first-ai", "先用免费 AI"]],
+    "node-npm": [["装不上 / 没有管理员权限", "#/article/software-install", "软件安装"]],
+    "cloudflare-pages": [["没有 Cloudflare 账号", "#/article/github-pages", "GitHub Pages 替代"]],
+    "vps-basics": [["没卡 / 未成年 / 不想花钱", "#/article/terminal-basics", "先学命令行"], ["不知道选哪个", "#/article/vps-setup", "VPS 从买到用"]],
+    "ssh-login": [["不会配置密钥", "#/article/vps-setup", "VPS 从买到用"], ["还没有 VPS", "#/article/vps-basics", "VPS 怎么选"]],
+    "docker-basics": [["Windows 家庭版 / 没有管理员权限", "#/article/vps-setup", "先用云环境"], ["电脑配置低 / 虚拟化没开", "#/article/slow-pc", "电脑很卡怎么办"]],
+    "rag": [["没有自己的资料", "#/article/note-apps", "笔记软件"], ["没有 API Key / 向量数据库", "#/article/api-key", "API Key 是什么"]],
+    "office-basics": [["没有电脑 / 只有手机", "#/article/phone-basics", "手机基础"], ["没 Microsoft Office / 不想付费", "#/article/software-install", "软件安装"]],
+    "python-start": [["没有管理员权限 / 装不上", "#/article/software-install", "软件安装"], ["电脑很旧 / 下载慢", "#/article/slow-pc", "电脑很卡怎么办"]],
+    "vscode-basics": [["装不上 / 电脑低配", "#/article/software-install", "软件安装"], ["没有 Python", "#/article/python-start", "Python 入门"]],
+    "terminal-basics": [["没有管理员权限", "#/article/files-folders", "文件放哪儿"], ["不是 Windows", "#/article/linux-basics", "Linux 常用命令"]],
+    "game-errors": [["电脑配置不够 / 显卡太旧", "#/article/pc-parts", "显卡与配置"], ["没有正版平台账号", "#/article/email-google", "注册邮箱"]],
+    "proxy-vpn-vps": [["不打算买任何服务", "#/article/first-ai", "先用免费 AI"]],
+    "vpn-vps-pick": [["没有预算 / 没卡", "#/article/first-ai", "先用免费 AI"]]
   };
   Object.keys(condLinks).forEach(function (id) {
     var items = WB.conditions[id] || [];
