@@ -207,6 +207,7 @@
           '<div id="homeSuggest" class="suggest-box"></div>' +
           '<div class="hot-links"><span>直接去：</span>' +
             '<a href="#/route/ai">先用上免费 AI</a>' +
+            '<a href="#/route/gpt">用上 ChatGPT</a>' +
             '<a href="#/route/dsh">配 DSH</a>' +
             '<a href="#/route/build">学建站</a>' +
             '<a href="#/article/netdisk-guide">网盘怎么用</a>' +
