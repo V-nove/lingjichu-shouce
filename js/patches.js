@@ -241,6 +241,58 @@
     ]
   };
 
+  /* 给“缺条件”补上对应的解决文章链接（按 when 文案自动挂上） */
+  var condLinks = {
+    "first-ai": [["没有手机号或收不到验证码", "#/article/ai-conditions", "替代方案"], ["页面让你绑卡", "#/article/ai-conditions", "条件不够怎么办"]],
+    "gemini-guide": [["没有 Google 账号", "#/article/email-google", "怎么注册邮箱"]],
+    "claude-guide": [["没有国外手机号", "#/article/ai-conditions", "替代方案"]],
+    "monthly-ai": [["没有 Visa / 外币卡 / 未成年", "#/article/minors-ai", "未成年人用 AI"], ["不想自动续费", "#/article/subscription-cancel", "取消自动续费"]],
+    "web-app-api": [["没有卡 / 不想付费", "#/article/first-ai", "先用免费 AI"], ["不懂 API Key 放哪", "#/article/api-key", "API Key 是什么"]],
+    "api-key": [["没有手机号 / 没实名", "#/article/ai-conditions", "替代方案"], ["没余额 / 没卡", "#/article/first-ai", "先用免费 AI"]],
+    "api-platforms": [["分不清 Base URL 和模型名", "#/article/api-call", "API 调用入门"]],
+    "balance-billing": [["没卡 / 不想充钱", "#/article/first-ai", "先用免费 AI"]],
+    "subscription-cancel": [["没有卡 / 未成年", "#/article/first-ai", "先用免费 AI"]],
+    "api-relay": [["不想充值 / 分不清真假", "#/article/api-platforms", "各平台对比"]],
+    "ollama-local": [["电脑配置低 / 没有独立显卡", "#/article/first-ai", "先用免费 AI"], ["磁盘或下载空间不够", "#/article/first-ai", "先用免费 AI"]],
+    "ai-image-tools": [["没有账号或免费额度用完", "#/article/first-ai", "先用免费 AI"]],
+    "ai-video-tools": [["没有账号 / 额度用完", "#/article/first-ai", "先用免费 AI"]],
+    "ai-coding-tools": [["没有信用卡 / 不想订阅", "#/article/first-ai", "先用免费 AI"], ["没有编程基础", "#/article/python-start", "Python 入门"]],
+    "orca-ade": [["没装 Claude Code / Codex / 没有 API Key", "#/article/ai-coding-tools", "AI 编程工具"], ["GitHub / orca.dev 打不开", "#/article/vpn-register", "VPN 怎么注册"]],
+    "ai-writing": [["没有 AI 账号或不想付费", "#/article/first-ai", "先用免费 AI"]],
+    "github-register": [["没有 Gmail", "#/article/email-google", "怎么注册邮箱"]],
+    "git-basics": [["没有 GitHub 账号", "#/article/github-register", "GitHub 注册"], ["克隆很慢或仓库打不开", "#/article/vpn-register", "VPN 怎么注册"]],
+    "github-pages": [["没有 GitHub 账号", "#/article/github-register", "GitHub 注册"]],
+    "domain-dns": [["不买域名 / 未成年 / 没卡", "#/article/github-pages", "免费子域名"], ["不想备案", "#/article/cloudflare-pages", "换托管"]],
+    "seo-basics": [["没有域名 / 没有网站后台", "#/article/github-pages", "免费子域名"]],
+    "vps-setup": [["没有支付方式 / 未成年", "#/article/vps-basics", "VPS 怎么选"], ["没有 SSH 客户端", "#/article/ssh-login", "SSH 登录"]],
+    "ssh-login": [["还没有 VPS", "#/article/vps-basics", "VPS 怎么选"]],
+    "selfhost": [["没 VPS / 没域名 / 没卡", "#/article/github-pages", "先用免费托管"], ["不会 Linux / Docker", "#/article/docker-basics", "Docker 入门"]],
+    "linux-basics": [["没有 Linux / 没有 VPS", "#/article/vps-setup", "VPS 从买到用"], ["没有管理员权限", "#/article/terminal-basics", "命令行入门"]],
+    "api-call": [["没有 API Key / 没余额", "#/article/api-key", "API Key 是什么"], ["没装 Python / requests", "#/article/python-start", "Python 入门"]],
+    "agent-mcp": [["没装客户端 / 没有 API Key", "#/article/api-key", "API Key 是什么"]],
+    "comfyui": [["没有 NVIDIA 显卡 / 显存低于 6GB", "#/article/ai-image-tools", "AI 画图工具"], ["磁盘不够 / 下载慢", "#/article/first-ai", "先用免费 AI"]],
+    "dify": [["没服务器 / 不想装 Docker", "#/article/first-ai", "先用免费 AI"], ["没有可用模型 API", "#/article/api-key", "API Key 是什么"]],
+    "rag": [["没有 API Key / 向量数据库", "#/article/api-key", "API Key 是什么"]],
+    "finetune": [["没有 GPU / 数据 / 预算", "#/article/rag", "RAG 与知识库"], ["不会 Python / 数学基础弱", "#/article/python-start", "Python 入门"]],
+    "office-basics": [["没 Microsoft Office / 不想付费", "#/article/software-install", "软件安装"]],
+    "vscode-basics": [["没有 Python", "#/article/python-start", "Python 入门"]],
+    "terminal-basics": [["不是 Windows", "#/article/linux-basics", "Linux 常用命令"]],
+    "netdisk-advanced": [["没有会员 / 不想花钱", "#/article/netdisk-guide", "网盘怎么选"], ["没有公网 IP / VPS", "#/article/netdisk-guide", "网盘怎么选"]],
+    "download-types": [["没有 VPN", "#/article/vpn-register", "VPN 怎么注册"], ["磁盘空间不够", "#/article/files-folders", "文件放哪儿"]],
+    "reinstall-windows": [["没有另一台电脑 / 不会备份", "#/article/netdisk-guide", "网盘与备份"]]
+  };
+  Object.keys(condLinks).forEach(function (id) {
+    var items = WB.conditions[id] || [];
+    condLinks[id].forEach(function (t) {
+      var item = items.filter(function (x) { return x.when === t[0]; })[0];
+      if (item) { item.href = t[1]; item.linkText = t[2]; }
+    });
+  });
+  WB.conditions["dsh-install"] = [
+    { when: "没有 API Key", do: "先看《API Key 是什么》，国内平台一般有免费额度。", href: "#/article/api-key", linkText: "API Key 是什么" },
+    { when: "GitHub 下载页打不开", do: "换时间或网络，或让家长/同学帮忙下载官方安装包；不要从网盘群下载。", href: "#/article/vpn-register", linkText: "VPN 怎么选、怎么注册" }
+  ];
+
   /* 核对信息与人工实测清单 */
   WB.verify = {
     "first-ai": {
