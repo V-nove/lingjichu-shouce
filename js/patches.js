@@ -45,6 +45,197 @@
   if (!WB.site.feedback) WB.site.feedback = {};
   WB.site.feedback.endpoint = "/api/feedback";
 
+  /* 每篇的“缺条件怎么办”：没有 VPN/Gmail/卡/设备/权限时先看这里 */
+  WB.conditions = {
+    "reinstall-windows": [
+      { when: "没有 8GB 以上 U 盘", do: "先别重装：借一个 U 盘，或只做文件备份；没有启动盘不要开始。" },
+      { when: "没有另一台电脑 / 不会备份", do: "找家长或同学帮忙下微软官方镜像、备份资料；先只解决能开机的问题。" }
+    ],
+    "edge-extensions": [
+      { when: "插件商店打不开", do: "先跳过插件，正常浏览不受影响；不要从网盘或陌生群安装 .crx。" },
+      { when: "没有 Edge / 手机上装不了", do: "换 Chrome 桌面版，或先在手机浏览器直接看；手机版插件和电脑不同。" }
+    ],
+    "antivirus": [
+      { when: "不想装第三方杀毒", do: "Windows 自带的 Defender 够用；保持系统更新即可，不用为了这个买会员。" },
+      { when: "没有管理员权限", do: "先找电脑管理员或家长；不要从陌生群下载“破解版杀毒”。" }
+    ],
+    "note-apps": [
+      { when: "不想注册 Notion", do: "先用系统便签、记事本或 Obsidian 本地记；Obsidian 不用注册账号。" },
+      { when: "没有手机/电脑同步条件", do: "先本地记，定期导出备份；同步不是开始记笔记的前提。" }
+    ],
+    "first-ai": [
+      { when: "没有手机号或收不到验证码", do: "换一家国内 AI，或让家长协助登录；不要买接码号。" },
+      { when: "页面让你绑卡", do: "回到普通聊天页；免费版不用绑卡，找不到就换一家。" }
+    ],
+    "email-google": [
+      { when: "没有 Gmail", do: "先注册 Outlook 免费邮箱；Gmail 只在 Gemini/YouTube 等 Google 服务里是必需的。" },
+      { when: "手机号收不到验证码", do: "检查拦截、换时间再试，或让家长协助；不要买接码服务。" }
+    ],
+    "gemini-guide": [
+      { when: "没有 Google 账号", do: "Gemini 需要 Google 账号；先看邮箱文章注册，实在注册不了就先用 ChatGPT（能打开的话）或国内 AI。" },
+      { when: "gemini.google.com 打不开", do: "这是网络条件限制，先用国内 AI；不要为了它先买 VPS。" }
+    ],
+    "claude-guide": [
+      { when: "打不开或收不到验证码", do: "这是网络/地区限制；先用国内 AI 或能打开的 ChatGPT，不要买共享号。" },
+      { when: "没有国外手机号", do: "注册可能卡在手机验证；先不要继续试，改用其他能注册的平台或让家长协助。" }
+    ],
+    "monthly-ai": [
+      { when: "没有 Visa / 外币卡 / 未成年", do: "先用免费版；需要订阅时让家长用家长账号和卡开通，不要买代充或共享号。" },
+      { when: "怕自动续费", do: "开通前看清是否自动续费；开通后立刻看取消方法；不放心就先不订阅。" }
+    ],
+    "web-app-api": [
+      { when: "没有卡 / 不想付费", do: "先用网页版免费额度；API 按量计费是另一条路，不必一开始就充值。" },
+      { when: "不懂 API Key 放哪", do: "先看《API Key 是什么》，不要把 Key 发给别人或贴到公开仓库。" }
+    ],
+    "api-key": [
+      { when: "没有手机号 / 没实名", do: "国内 API 平台通常要实名和手机号；让家长协助；不要买别人的 Key 或中转。" },
+      { when: "没余额 / 没卡", do: "先用平台的免费额度和网页版；免费额度用完再考虑充值，不要为了学习先充大额。" }
+    ],
+    "api-platforms": [
+      { when: "没有外币卡 / 国外平台打不开", do: "选国内平台（如硅基流动）或支持免费额度的平台；文章里的平台以当前页面为准。" },
+      { when: "分不清 Base URL 和模型名", do: "回平台文档复制；先看《各家 API 平台对比》和《API 调用入门》，不要猜。" }
+    ],
+    "balance-billing": [
+      { when: "没卡 / 不想充钱", do: "先看免费额度和免费模型；理解 Token 计费不需要先充值；不要买大额中转包。" }
+    ],
+    "subscription-cancel": [
+      { when: "没有卡 / 未成年", do: "不用订阅，先用免费版；家长代付时用家长账号，不要把密码或验证码给别人。" }
+    ],
+    "api-relay": [
+      { when: "不想充值 / 分不清真假", do: "先用官方免费额度或正规聚合平台的免费额度；便宜得离谱的中转别一次充很多。" }
+    ],
+    "ollama-local": [
+      { when: "电脑配置低 / 没有独立显卡", do: "用网页版免费 AI；本地可以只试 1B/3B 小模型，内存低于 8GB 先别折腾。" },
+      { when: "磁盘或下载空间不够", do: "选小模型或直接用网页版；不要为了腾空间删系统文件。" }
+    ],
+    "ai-image-tools": [
+      { when: "没有账号或免费额度用完", do: "换一个支持免费额度的网页工具，或等额度恢复；不订阅也能先学提示词。" },
+      { when: "电脑没有 NVIDIA 显卡", do: "用网页工具；本地 Stable Diffusion/ComfyUI 对显卡要求高，先别硬装。" }
+    ],
+    "ai-video-tools": [
+      { when: "没有账号 / 额度用完", do: "用免费额度或剪映；先学提示词和分镜，不用先买会员。" },
+      { when: "电脑配置低", do: "用在线工具，本地生成视频门槛高；不要为了这个先换电脑。" }
+    ],
+    "ai-coding-tools": [
+      { when: "没有信用卡 / 不想订阅", do: "先用免费额度，或 VS Code + Ollama/DeepSeek API；不买贵套餐也能学。" },
+      { when: "没有编程基础", do: "先看 HTML/CSS/JS 或 Python 入门；AI 写的代码要能看懂和验证。" }
+    ],
+    "orca-ade": [
+      { when: "没装 Claude Code / Codex / 没有 API Key", do: "暂时不用 Orca；先用普通 IDE 或免费模型学基础，不要为了它先买订阅。" },
+      { when: "GitHub / orca.dev 打不开", do: "先别下载；让家长或同学帮忙从官网获取，装好后再继续。" }
+    ],
+    "ai-writing": [
+      { when: "没有 AI 账号或不想付费", do: "先看《3 分钟用上免费 AI》，用国内免费网页版；做 PPT/写作不必先订阅。" }
+    ],
+    "github-register": [
+      { when: "GitHub 打不开", do: "网络不稳定；换时间或网络再试，先学本地 Git 也可以，不要买代注册。" },
+      { when: "没有 Gmail", do: "GitHub 可用 Outlook/QQ 等邮箱收验证码（以注册页为准）；先看《注册邮箱和 Google 账号》。" }
+    ],
+    "git-basics": [
+      { when: "没有 GitHub 账号", do: "先在本机 git init、add、commit；push 以后再学，Git 本身不需要 GitHub。" },
+      { when: "克隆很慢或仓库打不开", do: "换时间/网络；也可以先下载 ZIP 看代码，不要买来源不明的仓库代下。" }
+    ],
+    "node-npm": [
+      { when: "装不上 / 没有管理员权限", do: "先让家长协助安装或选便携版；很多工具不是必需，可以先跳过这一步。" }
+    ],
+    "github-pages": [
+      { when: "没有 GitHub 账号", do: "先看《GitHub 注册》；GitHub Pages 免费但仓库要设为公开。" },
+      { when: "国内访问慢 / 打不开", do: "换 Cloudflare Pages、CloudBase 等免费托管；不要先花钱买服务器。" }
+    ],
+    "cloudflare-pages": [
+      { when: "没有 Cloudflare 账号", do: "免费注册不用绑卡；收不到验证邮件就换 Outlook 邮箱或换时间再试。" },
+      { when: "pages.dev 国内打不开", do: "换 CloudBase 或 GitHub Pages；Cloudflare 不保证国内所有网络都能访问。" }
+    ],
+    "domain-dns": [
+      { when: "不买域名 / 未成年 / 没卡", do: "先用平台免费子域名（github.io、pages.dev、tcloudbaseapp.com）；不买域名也能上线。" },
+      { when: "不想备案", do: "国内服务器 + 自定义域名通常要 ICP 备案；先用默认域名或海外托管，备案不是网页能打开的必需步骤。" }
+    ],
+    "seo-basics": [
+      { when: "没有域名 / 没有网站后台", do: "先用平台默认域名和自动生成的 sitemap；收录慢是正常现象，不用买广告。" }
+    ],
+    "vps-basics": [
+      { when: "没卡 / 未成年 / 不想花钱", do: "先不买 VPS；用本地电脑学命令和 Docker，需要时让家长协助下单。" },
+      { when: "不知道选哪个", do: "先看《VPS 从买到用》，从最低配置/短周期开始；便宜线路可能慢，不要一次买长周期。" }
+    ],
+    "vps-setup": [
+      { when: "没有支付方式 / 未成年", do: "先别买；本地练习命令行，买时让家长协助，不要借别人的账号。" },
+      { when: "没有 SSH 客户端", do: "Windows 10/11 自带 OpenSSH；旧系统可用 PuTTY 或 Git Bash，也可以先用云控制台的网页终端。" }
+    ],
+    "ssh-login": [
+      { when: "还没有 VPS", do: "先在本地终端练习看命令，等有机器再连接；SSH 不是现在必须买服务器才能学。" },
+      { when: "不会配置密钥", do: "先用服务商给的密码登录；等熟练了再配密钥，关闭密码登录前先确认密钥能登录。" }
+    ],
+    "docker-basics": [
+      { when: "Windows 家庭版 / 没有管理员权限", do: "Docker Desktop 需要 WSL2 和虚拟化；装不上就先用云开发环境，或先跳过，不用重装系统。" },
+      { when: "电脑配置低 / 虚拟化没开", do: "进 BIOS 开虚拟化，或先用云；内存低于 8GB 运行容器会卡。" }
+    ],
+    "selfhost": [
+      { when: "没 VPS / 没域名 / 没卡", do: "先在本地电脑用 Docker 试；外网访问才需要服务器；静态网站可以先用免费托管。" },
+      { when: "不会 Linux / Docker", do: "先看基础文章；自建网盘和博客是进阶，不是用电脑的必需品。" }
+    ],
+    "linux-basics": [
+      { when: "没有 Linux / 没有 VPS", do: "Windows 可以装 WSL 或先用云；装不上就先记命令概念，不操作也算学会区分。" },
+      { when: "没有管理员权限", do: "先在用户目录练 ls/cd/cat；sudo 需要管理员，别乱改系统目录。" }
+    ],
+    "api-call": [
+      { when: "没有 API Key / 没余额", do: "先看《API Key 是什么》；用免费额度，没卡先不用付费 API。" },
+      { when: "没装 Python / requests", do: "先用 curl 测试；Python 装不上就先学请求和响应长什么样，不急着跑代码。" }
+    ],
+    "agent-mcp": [
+      { when: "没装客户端 / 没有 API Key", do: "先理解工具调用和 Agent 的概念；用免费网页版 AI 也能开始，不用马上接工具。" }
+    ],
+    "comfyui": [
+      { when: "没有 NVIDIA 显卡 / 显存低于 6GB", do: "用网页 AI 画图工具（即梦、可灵、Liblib 等）；本地 ComfyUI 对显卡要求高，先别硬装。" },
+      { when: "磁盘不够 / 下载慢", do: "用在线工具或小模型；不要为了腾空间删系统文件。" }
+    ],
+    "dify": [
+      { when: "没服务器 / 不想装 Docker", do: "用 Coze 等在线工具；不本地部署也能学知识库和工作流。" },
+      { when: "没有可用模型 API", do: "先用平台自带的免费模型或国内免费额度；再看《API Key 是什么》。" }
+    ],
+    "rag": [
+      { when: "没有 API Key / 向量数据库", do: "先用提示词把资料贴给 AI；工具化 RAG 是下一步，不必先买服务。" },
+      { when: "没有自己的资料", do: "用自己的笔记、课程文档或说明书；不要收集别人的隐私数据。" }
+    ],
+    "finetune": [
+      { when: "没有 GPU / 数据 / 预算", do: "先不要微调；提示词和 RAG 往往就够，先看《RAG 与知识库》。" },
+      { when: "不会 Python / 数学基础弱", do: "先补 Python 和大模型基础；微调是进阶，不必现在开始。" }
+    ],
+    "office-basics": [
+      { when: "没 Microsoft Office / 不想付费", do: "用 WPS、LibreOffice 或 Office 网页版（以可用情况为准）；基本操作相通。" },
+      { when: "没有电脑 / 只有手机", do: "手机 WPS/腾讯文档可应急；复杂表格和排版仍建议用电脑。" }
+    ],
+    "python-start": [
+      { when: "没有管理员权限 / 装不上", do: "安装时选“仅当前用户”，或先用便携版；不行就先用在线 Python 或只读代码。" },
+      { when: "电脑很旧 / 下载慢", do: "先不装大工具；换时间下载，或先用记事本理解语法。" }
+    ],
+    "vscode-basics": [
+      { when: "装不上 / 电脑低配", do: "先用记事本或 Python IDLE 学基础；VS Code 只是编辑器，不是必需品。" },
+      { when: "没有 Python", do: "先看《Python 入门》；VS Code 本身不带 Python。" }
+    ],
+    "terminal-basics": [
+      { when: "不是 Windows", do: "PowerShell 是 Windows 的；macOS/Linux 用 Terminal，命令会有差异。" },
+      { when: "没有管理员权限", do: "在用户目录练 cd/ls/mkdir 就够，不要改系统目录。" }
+    ],
+    "game-errors": [
+      { when: "电脑配置不够 / 显卡太旧", do: "降低画质和分辨率，或看游戏最低配置；别为了修报错先买新电脑。" },
+      { when: "没有正版平台账号", do: "先用免费游戏/试玩；注册平台通常要邮箱，未成年买游戏让家长协助。" }
+    ],
+    "netdisk-advanced": [
+      { when: "没有会员 / 不想花钱", do: "免费限速也能用；会员不是必须，换免费工具或错峰下载。" },
+      { when: "没有公网 IP / VPS", do: "先别自建网盘；用普通网盘和本地备份；自建是进阶。" }
+    ],
+    "download-types": [
+      { when: "没有 VPN", do: "普通下载和 BT 不一定需要 VPN；磁力没速度多半是做种少或网络限制，不要买“破解加速”。" },
+      { when: "磁盘空间不够", do: "先看文件大小并清理，别下载来源不明的程序。" }
+    ],
+    "proxy-vpn-vps": [
+      { when: "不打算买任何服务", do: "这三样不是上网的必需品；先理解概念，教程和国内 AI 在当前网络也能完成。" }
+    ],
+    "vpn-vps-pick": [
+      { when: "没有预算 / 没卡", do: "先别买；先用本地电脑和国内免费 AI，VPN/VPS 都是进阶工具。" }
+    ]
+  };
+
   /* 核对信息与人工实测清单 */
   WB.verify = {
     "first-ai": {
