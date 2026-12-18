@@ -6,7 +6,7 @@
     ch1: ["start-desktop", "files-folders", "phone-basics", "pc-parts", "windows-shortcuts", "reinstall-windows"],
     ch2: ["zip", "img-convert", "pdf-basics", "video-formats"],
     ch3: ["netdisk-guide", "netdisk-advanced"],
-    ch4: ["network-basics", "proxy-vpn-vps", "vpn-vps-pick", "download-types", "wifi-fix", "router-admin"],
+    ch4: ["network-basics", "proxy-vpn-vps", "vpn-vps-pick", "vpn-register", "download-types", "wifi-fix", "router-admin"],
     ch5: ["edge-basics", "edge-extensions", "search-skills", "phishing"],
     ch6: ["email-google", "password-2fa", "antivirus", "desktop-beautify", "safe-browsing", "account-recovery"],
     ch7: ["office-basics", "screenshot-record", "note-apps", "everything-search", "software-install"],
