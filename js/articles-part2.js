@@ -163,7 +163,7 @@
   A("gemini-guide", {
     chapter: "ch10",
     title: "Gemini 怎么用（不用绑卡也能试）",
-    summary: "从 Google 账号登录到发出第一句话；Gemini 网页、App、AI Studio 的差别。",
+    summary: "Google 账号登录、免费版，以及网页/App/AI Studio 的区别。",
     time: "6 分钟",
     result: "能用 Google 账号用上 Gemini 免费版，知道哪些情况要继续付费。",
     keywords: ["Gemini", "Google", "AI Studio", "国外AI", "注册", "年龄"],
@@ -290,7 +290,7 @@
   A("dsh-install", {
     chapter: "ch11",
     title: "DSH（DeepSeek Harness）怎么装、怎么跑起来",
-    summary: "从官方下载、首次运行到配置模型、选择工作区，跟着做就行。",
+    summary: "官方下载、首次运行、配置模型和工作区。",
     time: "10 分钟",
     result: "能装上 DSH，填好自己的 API Key，选工作区并发出第一句话。",
     keywords: ["DSH", "DeepSeek Harness", "安装", "下载", "配置 API Key", "工作区", "模型"],
