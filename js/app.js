@@ -384,6 +384,7 @@
     var condHtml = (cond && cond.length)
       ? '<div class="box cond-box"><h3>先对号入座：缺条件怎么办</h3><ul class="small">' +
         cond.map(function (x) { return '<li><b>' + esc(x.when) + '</b>：' + esc(x["do"]) + '</li>'; }).join("") +
+        '<li><b>未成年 / 学生</b>：遇到付款、实名认证、手机号验证或年龄限制，先去问家长，让家长一起看；不要填假生日，不要买共享号或代充。</li>' +
         '</ul></div>'
       : "";
 
