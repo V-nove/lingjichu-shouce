@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>零基础手册 · 从零开始，一步一步</title>
   <meta name="description" content="零基础电脑 + AI 教程。目标：把 AI 真正用起来——注册 API Key 接进工具，或开通月付费订阅，两条路都带你走通。">
-  <link rel="stylesheet" href="css/style.css?v=20261218g">
+  <link rel="stylesheet" href="css/style.css?v=20261218i">
 </head>
 <body>
   <header class="site-header">
@@ -826,18 +826,19 @@ window.WB = {
   A("proxy-vpn-vps", {
     chapter: "ch4",
     title: "代理、VPN、VPS 的区别",
-    summary: "三个经常被混用的词，用一句话分清。",
-    time: "4 分钟",
-    result: "别人说“节点”“机场”“服务器”时你知道大概在说什么。",
-    keywords: ["代理", "VPN", "VPS", "节点", "机场", "服务器", "梯子"],
-    intro: "这三个词完全不是一回事，别被绕晕。",
+    summary: "代理、VPN、VPS 分别是什么、区别和怎么选。",
+    time: "6 分钟",
+    result: "能分清三个词，知道自己的需求该买哪一种。",
+    keywords: ["代理", "VPN", "VPS", "VPS和VPN区别", "节点", "机场", "服务器", "梯子"],
+    intro: "代理是转发，VPN 是加密通道，VPS 是远程电脑。",
     steps: [
-      { title: "代理（Proxy）", body: "帮你把网络请求转发出去的中转服务。常听到的“节点”“机场”“订阅”都跟代理服务有关。", see: "你能说出“代理是中转”。" },
-      { title: "VPN", body: "虚拟专用网络：把设备和远端服务器之间的连接加密，常用于远程办公或校园网接入。", see: "你能说出“VPN 是加密通道”。" },
-      { title: "VPS", body: "Virtual Private Server，租来的一台远程电脑（服务器），可以放在机房一直运行网站、服务或代理程序。它本身只是台电脑。", see: "你能说出“VPS 是租的远程电脑”。" },
-      { title: "不要混", body: "“VPS”不是“VPN”；“代理”也不是“服务器”。以后看到教程里的词，先分清。", see: "能举例：租 VPS 来搭网站 ≠ 开 VPN。" }
+      { title: "代理（Proxy）", body: "帮你把网络请求转发出去的中转服务，通常只管某个应用或某些流量。常听到的“节点”“机场”“订阅”多和代理服务有关。它不给你一台能登录的电脑。", see: "能说出“代理是中转”。" },
+      { title: "VPN", body: "虚拟专用网络：在设备和远端服务器之间建立加密连接，常用于远程办公、校园网接入或隐私保护。用法通常是装客户端→登录→连接，给你一条通道，不给你服务器管理员权限。", see: "能说出“VPN 是加密通道”。" },
+      { title: "VPS", body: "Virtual Private Server，租来的一台远程电脑（服务器），给你 root/管理员权限，可以在上面装网站、程序、Docker，也可以安装别的服务。VPS 本身只是台电脑。", see: "能说出“VPS 是租的远程电脑”。" },
+      { title: "一张表分清楚", body: "<ul><li><b>代理</b>：转发部分请求；不给你远程电脑。</li><li><b>VPN</b>：加密连接通道；客户端一键连接。</li><li><b>VPS</b>：一台远程电脑；用 SSH 登录，自己装软件。</li><li><b>关系</b>：VPS 可以拿来搭代理或 VPN 程序，但不是买来就自动有 VPN。</li></ul>", see: "能举例：租 VPS 来搭网站 ≠ 开 VPN。" },
+      { title: "该怎么选", body: "<ul><li>只想保护上网、换出口 → 买正规 VPN 服务。</li><li>想放网站、跑脚本、学 Linux → 买 VPS。</li><li>只是访问国外网页、又不想配置 → 先看《VPN 怎么选、怎么注册》。</li><li>只想看教程或用国内 AI → 不用买 VPN 或 VPS。</li></ul>", see: "能按目的说出该买 VPN 还是 VPS。" }
     ],
-    stuck: ["听到“机场”不明白？指提供代理节点的订阅服务，选这类服务要注意安全与合规。", "想搭网站买什么？买 VPS，不是买 VPN。"],
+    stuck: ["听到“机场”不明白？指提供代理节点的订阅服务，选这类服务要注意安全与合规。", "想搭网站买什么？买 VPS，不是买 VPN。", "想看具体对比和服务商示例？看《VPN 和 VPS 有什么区别？》和《VPN 怎么选、怎么注册》。"],
     quiz: "用一句话分别解释代理、VPN、VPS。"
   });
 
@@ -952,20 +953,21 @@ window.WB = {
   /* ---------- ch6 账号与安全 ---------- */
   A("email-google", {
     chapter: "ch6",
-    title: "注册邮箱和 Google 账号（没有 Gmail 也能用很多服务）",
-    summary: "怎么注册 Outlook/Gmail；没有 Gmail 时该换什么。",
-    time: "8 分钟",
-    result: "有一个能收邮件、能登录各种服务的邮箱；知道没有 Gmail 时该换 Outlook 还是必须注册 Google 账号。",
-    keywords: ["邮箱", "Gmail", "Google", "谷歌邮箱", "没有Gmail", "没有谷歌邮箱", "Outlook", "注册", "验证码"],
-    intro: "邮箱是网上账号的“身份证收件箱”，很重要。没有 Gmail 先注册 Outlook 也能开始；只有 Google 自己的服务（例如 Gemini）通常必须有 Google 账号。",
+    title: "注册邮箱和 Google 账号（Gmail / Outlook 详细步骤）",
+    summary: "Gmail、Outlook 从打开网页到收到验证码的详细步骤；没有 Gmail 怎么办。",
+    time: "10 分钟",
+    result: "能注册一个能收邮件的邮箱；知道 Gmail 注册卡在哪一步。",
+    keywords: ["邮箱", "Gmail", "Google", "谷歌邮箱", "注册谷歌邮箱", "没有Gmail", "没有谷歌邮箱", "Outlook", "注册", "验证码"],
+    intro: "邮箱用来收验证码、找回密码；没有 Gmail 可以先注册 Outlook。",
     steps: [
-      { title: "邮箱能干嘛", body: "收验证码、找回密码、发附件、注册网站。建议用 Gmail 或 Outlook 当主邮箱。", see: "你知道邮箱地址长什么样：name@gmail.com。" },
-      { title: "注册 Outlook（国内容易）", body: "打开 outlook.com → 创建免费账户 → 输入用户名、密码 → 填姓名、生日、地区 → 输入验证码 → 完成。", see: "进入了 Outlook 邮箱页面。" },
-      { title: "没有 Gmail 怎么办", body: "没有 Gmail 不等于注册不了大部分网站。先用 Outlook 邮箱去注册；ChatGPT 这类平台通常也会显示“用邮箱 / Microsoft / Google 注册”，以页面实际为准。Google 账号主要在 Gemini、Google Drive、YouTube 等 Google 服务上是必需的；不用 Google 服务时可以先不注册。", see: "你知道什么时候用 Outlook，什么时候必须 Google 账号。" },
-      { title: "注册 Google 账号", body: "打开 accounts.google.com → 创建账号 → 填姓、名、生日、性别 → 选用户名@gmail.com → 设密码 → 手机号验证 → 同意条款。国内网络/手机验证偶尔收不到码，可以换时间或换个网络再试。", see: "能进入 Google 服务的页面。" },
-      { title: "保护邮箱", body: "绑定手机号、设置恢复邮箱、开启两步验证；记住密码；不要把邮箱验证码给别人。", see: "知道怎么找回密码。" }
+      { title: "先选邮箱：Gmail 还是 Outlook", body: "两个都能注册网站、收验证码。<b>Gmail</b>（@gmail.com）属于 Google 账号，注册 Gemini、YouTube、Google Drive 时必须有；<b>Outlook</b>（@outlook.com）注册门槛低，国内更容易打开。没有 Gmail 不影响注册大多数网站；需要 Google 账号时再注册 Gmail。", see: "能说出 Gmail 和 Outlook 分别什么时候用。" },
+      { title: "注册 Outlook（国内更容易）", body: "1. 浏览器打开 <b>outlook.com</b> → 点“创建免费账户”。<br>2. 输入想要的邮箱名（被占用就换一个），点下一步。<br>3. 设置密码（至少 8 位，大小写字母+数字）→ 填姓、名、出生日期、国家/地区。<br>4. 可能要输入验证码、完成人机验证；按提示收邮件或短信。<br>5. 完成后进入 Outlook 收件箱，记下邮箱地址。", see: "能进入 outlook.com 邮箱首页，看到收件箱。" },
+      { title: "注册 Google 账号：从官网开始", body: "1. 浏览器打开 <b>accounts.google.com</b>（或 google.com → Sign in → Create account → For my personal use）。<br>2. 填姓、名 → 下一步；填性别、出生日期 → 下一步（生日填真实信息，未成年先问家长）。<br>3. 选 Gmail 地址：输入你想要的英文名，被占用就点系统推荐的或加数字。<br>4. 设密码 → 下一步。", see: "看到“Choose your Gmail address / 选择您的 Gmail 地址”或密码页面。" },
+      { title: "手机验证和恢复方式", body: "Google 通常会要求手机号验证：选国家/地区 → 输入手机号 → 收到验证码后填入。收不到码：检查短信拦截，等 1～2 分钟再点重发，或换时间/换一个网络再试。没有可用手机号时，注册会卡在验证；<b>先问家长能不能协助</b>，不要买接码号或共享账号。随后可添加恢复邮箱（可以填刚才的 Outlook 邮箱），勾选同意条款，完成注册。", see: "验证码通过，页面进入 Gmail/Google 账号。" },
+      { title: "注册完先做三件事", body: "1. 打开 <b>mail.google.com</b> 或 Gmail App，确认能收邮件。<br>2. 进入账号安全设置，绑定恢复邮箱和手机号（按实际情况）。<br>3. 开启两步验证（2FA），保存恢复码；不要把验证码、密码发给任何人。", see: "能登录 Gmail，知道恢复邮箱和 2FA 在哪里。" },
+      { title: "打不开 Google 页面怎么办", body: "如果 accounts.google.com 或 mail.google.com 在当前网络打不开，注册 Google 账号这一步就进行不了；这不是邮箱名或密码的问题。先用 Outlook 完成其他网站注册，Google 服务等有可用网络时再说。<br><a href=\"#/article/vpn-register\">想看 VPN 怎么选、怎么注册 →</a>", see: "知道是网络到不了还是账号出了问题。" }
     ],
-    stuck: ["没有 Gmail？先注册 Outlook；不是所有网站都要 Gmail。", "手机号收不到验证码？检查短信拦截，或换时间/换号码。", "用户名被占用？加数字或换英文名。", "页面打不开？确认网络是否可达，换浏览器再试。"],
+    stuck: ["没有 Gmail？先注册 Outlook；不是所有网站都要 Gmail。", "谷歌邮箱用户名被占用？加数字、英文名或点推荐地址。", "手机号收不到验证码？检查短信拦截，等一会重发，或让家长协助；不要买接码号。", "页面打不开？确认网络是否可达，换浏览器或换时间再试。"],
     quiz: "用邮箱给自己发一封带附件或图片的邮件。"
   });
 
@@ -1652,18 +1654,21 @@ window.WB = {
   A("vps-basics", {
     chapter: "ch16",
     title: "VPS 怎么买、怎么选",
-    summary: "VPS 是什么、配置怎么选、系统选什么、买完拿到什么。",
-    time: "6 分钟",
-    result: "知道买 VPS 要看哪些参数，买完后能拿到 IP 和登录密码。",
-    keywords: ["VPS", "服务器", "购买", "Ubuntu", "配置", "云服务器"],
-    intro: "VPS 是一台远程的电脑，买它通常是为了放网站或跑服务。",
+    summary: "VPS 是什么、在哪买、配置/系统怎么选、怎么注册和付款、买完拿到什么。",
+    time: "10 分钟",
+    result: "知道 VPS 和 VPN 的区别，能选一台并完成购买。",
+    keywords: ["VPS", "服务器", "购买", "注册VPS", "Ubuntu", "配置", "云服务器", "VPS和VPN区别"],
+    intro: "VPS 是一台远程电脑，用来放网站或跑服务；不是 VPN。",
     steps: [
-      { title: "看配置", body: "入门 1 核 / 1GB 内存 / 20-40GB 硬盘够用；跑 AI 或大服务再升级。系统选 Ubuntu 22.04/24.04 LTS。", see: "能说出 CPU、内存、硬盘这三个参数。" },
-      { title: "购买", body: "在云服务商（阿里云、腾讯云、Vultr、DigitalOcean、Hetzner 等）选机器，按量或按月付费；注意有的需要实名或绑卡。", see: "控制台里出现一台运行中的实例。" },
-      { title: "拿到信息", body: "记下公网 IP、用户名（root 或 ubuntu）和密码/密钥；到控制台安全组开放需要端口（如 22、80、443）。", see: "你能在控制台看到 IP 和登录方式。" },
-      { title: "安全第一", body: "不要用弱密码；首次登录后改密码；尽量用 SSH 密钥登录；只开必要端口。", see: "知道怎么改密码。" }
+      { title: "先分清：VPS 和 VPN 不是一回事", body: "<b>VPS</b> = 在机房租的一台远程电脑，给你 root/管理员权限，可以装网站、Docker、脚本；<b>VPN</b> = 把流量加密后转到服务器的通道服务，装个客户端就能连接。买 VPS 不会自动送 VPN；只是想保护上网或换出口，通常买 VPN，不必买 VPS。", see: "能说出“VPS 是电脑，VPN 是通道”。" },
+      { title: "选服务商：按用途选", body: "<ul><li><b>新手练手</b>：Vultr、DigitalOcean，按小时/月计费，开机器快。</li><li><b>便宜长期</b>：Hetzner（欧洲）、RackNerd（年付）；注意续费价和线路。</li><li><b>国内访问为主</b>：阿里云、腾讯云，需实名；放网站通常要备案。</li></ul>先打开服务商官网看“Cloud / VPS / 云服务器”页面，确认支持你所在地区注册和付款。不要从搜索结果广告进第三方代理站。", see: "你能说出两家服务商和适合新手的机型。" },
+      { title: "注册服务商账号", body: "<ol><li>打开官网注册页，填邮箱和密码。</li><li>去邮箱点验证链接或填邮箱验证码。</li><li>有的平台要填姓名、地址、手机号；国内云要实名认证。</li><li>未成年、没有银行卡或外币卡：<b>先问家长</b>，让家长决定是否协助下单和付款；不要借用别人的账号或买代注册。</li></ol>", see: "能登录服务商控制台，看到首页/Products 页面。" },
+      { title: "看配置：最低配就够入门", body: "入门练习选 <b>1 核 CPU / 1GB 内存 / 20–40GB 硬盘</b>，跑静态网站或 Nginx 够用；不要一上来买高配。系统选 <b>Ubuntu 22.04/24.04 LTS</b>（长期支持版）。机房选离你近的区域。计费选按小时或按月，看清续费价、流量/带宽、是否有 IPv4。", see: "能说出 CPU、内存、硬盘、系统、区域、计费周期。" },
+      { title: "付款并创建实例", body: "点 Deploy / 创建实例，按顺序选：位置（Region）→ 系统镜像（Ubuntu）→ 套餐（最低配）→ 认证方式（设置 root 密码，或添加你的 SSH 公钥）→ 主机名。确认价格后下单/创建。付款失败：检查卡是否支持境外/外币支付，或看平台是否支持支付宝；没有支付方式就先不买。", see: "控制台出现一台状态为 Running 的实例。" },
+      { title: "买完先记下这些信息", body: "在实例详情页找到：<ul><li><b>公网 IP</b>（一串数字）</li><li>用户名（root 或 ubuntu）</li><li>密码（只显示一次，先保存）或 SSH 密钥</li></ul>然后去 <b>安全组 / 防火墙</b> 添加入站规则：22（SSH）、80（HTTP）、443（HTTPS）；其他端口先不开。", see: "你能在控制台看到 IP，并找到安全组。" },
+      { title: "第一次登录前", body: "Windows 10/11 打开 PowerShell，输入 <b>ssh root@你的IP</b>（或 ubuntu@你的IP），回车，输入 yes 信任，再输密码（输入时不显示）。登录后先运行 <b>apt update &amp;&amp; apt upgrade -y</b>。下一步看《SSH 登录服务器》和《VPS 从买到用》。", see: "命令提示符变成 root@主机名:~#，说明登录成功。" }
     ],
-    stuck: ["连不上？检查 IP、端口、安全组和系统防火墙。", "不知道选哪个地区？就近选，或按教程需要选。"],
+    stuck: ["连不上？检查 IP、端口、安全组和系统防火墙。", "不知道选哪个地区？就近选，或按教程需要选。", "没卡/未成年？先问家长，先用本地电脑练习，不必先买。"],
     quiz: "在任意云服务商的控制台看看最便宜的实例配置和价格（不用买）。"
   });
 
@@ -2052,6 +2057,7 @@ window.WB = {
     keywords: ["VPN", "VPS", "Mullvad", "Proton VPN", "Vultr", "DigitalOcean", "Hetzner", "RackNerd", "服务器", "代理", "节点"],
     steps: [
       { title: "一句话分清", body: "<b>VPN</b> 是一种加密通道服务：装好客户端点一下，流量经 VPN 服务器转发，主要用来保护连接、隐藏出口位置。<b>VPS</b> 是租来的一台远程电脑：给你管理员权限，能在上面装网站、跑程序、搭服务。<b>VPS 本身不是 VPN</b>，买了服务器不会自动变出 VPN，要自己装软件。<br>还有“代理/机场”：只转发部分流量，配置门槛比 VPN 客户端高。", see: "你能说出“VPN 是通道，VPS 是电脑”。" },
+      { title: "按需求选：一张表看清区别", body: "<ul><li><b>给你什么</b>：VPN 给你一个连接入口；VPS 给你一台能登录的远程电脑（root/管理员权限）。</li><li><b>怎么用</b>：VPN 下载客户端→登录→点连接；VPS 用 SSH 登录→装软件→运行服务。</li><li><b>适合做什么</b>：VPN 用来加密连接/换出口；VPS 用来放网站、跑脚本、学 Linux、搭 Docker。</li><li><b>收费</b>：VPN 按订阅月/年付费；VPS 按小时或按月，注意续费价；不用时 VPS 要主动删除实例。</li><li><b>怎么选</b>：只想保护上网 → 买 VPN；想建站或学服务器 → 买 VPS；两样都要 → 分开买。不要为了“顺便有 VPN”买 VPS，再自己折腾搭建。</li></ul>", see: "能按自己的目的说出该买 VPN 还是 VPS。" },
       { title: "常见的 VPN 服务", body: "<ul><li><b>Mullvad</b>：付费、隐私导向，注册不要求邮箱，支持多平台。</li><li><b>Proton VPN</b>：有免费档（速度和节点有限），付费版功能更多。</li><li><b>NordVPN、ExpressVPN、Surfshark</b>：常见商业 VPN，客户端简单、设备数多。</li></ul>选的时候看：是否记录日志、价格和退款、同时设备数、速度节点。别用来历不明的免费 VPN，可能卖数据或弹广告。", see: "你能说出两家 VPN 和它们的区别。" },
       { title: "常见的 VPS 服务商", body: "<ul><li><b>Vultr / DigitalOcean</b>：按小时或按月计费、机房多，适合新手试手。</li><li><b>Hetzner</b>：欧洲机房，性价比高。</li><li><b>RackNerd / BandwagonHost</b>：低价年付方案常见，带宽/续费价要看清。</li><li><b>Oracle Cloud 免费层</b>：有免费额度，但通常要绑卡验证。</li><li><b>阿里云 / 腾讯云</b>：国内访问快，需要实名，网站要备案。</li></ul>", see: "你能说出两家 VPS 和它们的特点。" },
       { title: "你该选哪个", body: "<ul><li>只想保护上网、换个出口、不想配置 → 商业 VPN 订阅。</li><li>想搭网站、跑脚本、学 Linux → 买 VPS。</li><li>想自己搭 VPN → 买 VPS + 自己装软件：需要技术和安全维护，新手可以先从商业 VPN 开始。</li></ul><p><a href=\"#/article/vpn-register\">具体怎么选、怎么注册 VPN →</a></p>", see: "你能对号入座说出自己该买哪一种。" },
@@ -2087,22 +2093,23 @@ window.WB = {
   A("vps-setup", {
     chapter: "ch16",
     title: "VPS 从买到用：新手完整流程（推荐 + 搭建）",
-    summary: "选服务商 → 开机器 → SSH 登录 → 基础安全 → 部署第一个服务。",
-    time: "10 分钟",
+    summary: "选服务商 → 开机器 → SSH 登录 → 基础安全 → 部署第一个服务 → 日常使用。",
+    time: "14 分钟",
     status: "ready",
-    intro: "VPS 就是租来的一台远程电脑。这篇从“买哪家”到“跑起第一个服务”走一遍。",
-    result: "能自己买一台 VPS、SSH 登录、做基础安全，并部署一个网页服务。",
-    keywords: ["VPS", "搭建", "Vultr", "DigitalOcean", "Hetzner", "RackNerd", "阿里云", "腾讯云", "SSH", "Nginx", "安全组"],
+    intro: "VPS 是租来的远程电脑；从买哪家到跑起第一个服务，一步步走。",
+    result: "能买一台最低配 VPS、SSH 登录、部署 Nginx 并做日常维护。",
+    keywords: ["VPS", "搭建", "VPS怎么用", "Vultr", "DigitalOcean", "Hetzner", "RackNerd", "阿里云", "腾讯云", "SSH", "Nginx", "安全组"],
     steps: [
-      { title: "先选一家（推荐）", body: "<ul><li><b>新手试手</b>：Vultr 或 DigitalOcean，按小时/月计费，开机器快，用完可以删。</li><li><b>便宜长期</b>：Hetzner（欧洲）、RackNerd（年付）。</li><li><b>国内访问为主</b>：阿里云 / 腾讯云（需实名；放网站要做备案）。</li><li><b>只是练习</b>：买最低配（1 核 / 1GB 左右），系统选 <b>Ubuntu 22.04 / 24.04 LTS</b>，机房选离你近的。</li></ul>", see: "你在服务商页面看到配置、系统和价格，选好了最低配。" },
-      { title: "创建实例", body: "注册 → 创建/部署新服务器 → 选 Ubuntu → 选最低配 → 设置 root 密码，或者填你的 SSH 公钥 → 创建。等状态变成 Running，记下<b>公网 IP</b>。", see: "控制台里出现一台运行中的实例，有一串 IP 地址。" },
-      { title: "放行端口", body: "到云控制台的<b>安全组 / 防火墙</b>，放行 <b>22</b>（SSH）、<b>80</b>（HTTP）、<b>443</b>（HTTPS）。其他端口先别开。", see: "安全组里有 22、80、443 三条入站规则。" },
-      { title: "SSH 登录", body: "Windows 打开 PowerShell，输入：<b>ssh root@你的IP</b>（有的系统用户名是 ubuntu）。第一次会问是否信任，输入 yes；再输密码（屏幕上不显示，正常）。登录后先更新系统：<b>apt update &amp;&amp; apt upgrade -y</b>。", see: "命令行提示符变成 root@主机名:~#，说明连上了。" },
-      { title: "基础安全", body: "<ul><li>改强密码：<b>passwd</b>。</li><li>更稳的做法：用 SSH 密钥登录，然后在 /etc/ssh/sshd_config 里关掉密码登录。</li><li>开系统防火墙：<b>ufw allow 22/80/443</b>，再 <b>ufw enable</b>。</li><li>不要裸奔：别对公网开放所有端口，别用弱密码。</li></ul>", see: "你能用密钥登录，并且只开放了需要的端口。" },
-      { title: "部署第一个服务（Nginx）", body: "在服务器上运行：<b>apt install nginx -y</b>；然后在浏览器打开 <b>http://你的IP</b>，看到 Nginx 欢迎页就成功了。之后可以买域名、用 Caddy/Nginx 配 HTTPS，或用 Docker 部署别的服务。", see: "浏览器显示 Nginx 欢迎页。" },
-      { title: "不用了记得删", body: "按小时计费的实例不用时，到控制台销毁实例，避免一直扣费；重要数据先备份。", see: "控制台里这台实例已删除。" }
+      { title: "先选一家（推荐）", body: "<ul><li><b>新手试手</b>：Vultr 或 DigitalOcean，按小时/月计费，开机器快，用完可以删。</li><li><b>便宜长期</b>：Hetzner（欧洲）、RackNerd（年付）；注意续费价和线路。</li><li><b>国内访问为主</b>：阿里云/腾讯云（需实名；放网站要做备案）。</li></ul>只是练习就买最低配：<b>1 核 / 1GB 内存 / 20–40GB 硬盘</b>，系统选 <b>Ubuntu 22.04 / 24.04 LTS</b>，机房选离你近的。", see: "你能在页面上说出配置、系统和价格。" },
+      { title: "注册并创建实例", body: "1. 在服务商官网注册账号，完成邮箱验证；国内云按提示实名认证。<br>2. 进控制台点 <b>Deploy / 创建实例</b>。<br>3. 依次选：地区 → Ubuntu → 最低配套餐 → 认证方式（设置 root 密码，或填你的 SSH 公钥）→ 创建。<br>4. 没有卡或未成年先问家长；没有支付方式就先不买。<br>等状态变成 <b>Running</b>，复制下来<b>公网 IP</b>。", see: "实例状态为 Running，能复制一串公网 IP。" },
+      { title: "放行端口：云安全组 + 系统防火墙", body: "先到云控制台的<b>安全组/防火墙</b>添加入站规则：<b>22</b>（SSH）、<b>80</b>（HTTP）、<b>443</b>（HTTPS），其他端口先不开。注意：控制台安全组和系统里的 ufw 是两层，两层都要允许对应端口。", see: "安全组里有 22、80、443 三条入站规则。" },
+      { title: "SSH 登录", body: "Windows 10/11 打开 PowerShell（没有 ssh 就去“可选功能”安装 OpenSSH 客户端），输入：<b>ssh root@你的IP</b>（有的系统用户名是 ubuntu）。第一次会问是否信任，输入 <b>yes</b>；再输密码（屏幕上不显示）。登录后运行：<b>apt update &amp;&amp; apt upgrade -y</b>。", see: "提示符变成 root@主机名:~#，说明连上了。" },
+      { title: "基础安全：改密码、开防火墙", body: "<ul><li>改密码：输入 <b>passwd</b>，按提示输入两遍新密码。</li><li>系统防火墙：<b>ufw allow 22/80/443</b>，再 <b>ufw enable</b>；用 <b>ufw status</b> 检查。</li><li>更稳的做法：按《SSH 登录服务器》配置密钥登录，确认密钥能登后再关闭密码登录。</li><li>不要对公网开放全部端口，不要用弱密码。</li></ul>", see: "能用新密码登录，ufw 显示 22/80/443 为 ALLOW。" },
+      { title: "部署第一个服务（Nginx）", body: "1. 在服务器上运行：<b>apt install nginx -y</b>。<br>2. 检查服务：<b>systemctl status nginx</b>，看到 active (running) 即可。<br>3. 浏览器打开 <b>http://你的公网IP</b>，看到“Welcome to nginx”就成功了。<br>4. 打不开：依次检查实例是否 Running、安全组 80 是否放行、ufw 是否允许 80、Nginx 是否在运行。", see: "浏览器显示 Nginx 欢迎页。" },
+      { title: "日常怎么用：最常用的六件事", body: "<ul><li>看剩余空间：<b>df -h</b>；看内存：<b>free -h</b>。</li><li>看网站文件：<b>ls /var/www/html</b>；编辑首页：<b>nano /var/www/html/index.html</b>。</li><li>改完重启：<b>systemctl restart nginx</b>。</li><li>看报错日志：<b>journalctl -u nginx -n 50</b>。</li><li>本地传文件（PowerShell）：<b>scp .\index.html root@你的IP:/var/www/html/</b>。</li><li>更新系统：<b>apt update &amp;&amp; apt upgrade -y</b>；不用了回控制台销毁实例，避免继续扣费。</li></ul>", see: "能完成一次修改首页并刷新浏览器看到变化。" },
+      { title: "下一步", body: "域名解析看《域名与 DNS》；免费 HTTPS 可用 Certbot（Let's Encrypt）或 Caddy；部署更多服务看《Docker 入门》和《自建博客和网盘》。重要数据定期备份到本地或网盘。", see: "知道下一步该看哪篇文章。" }
     ],
-    stuck: ["SSH 连不上？检查 IP、安全组 22 端口、密码或密钥。", "apt 报错？先确认系统已经更新、网络正常。", "不知道命令是干嘛的？复制给 AI，让它逐条解释再执行。"],
+    stuck: ["SSH 连不上？检查 IP、安全组 22 端口、密码或密钥。", "apt 报错？先确认系统已经更新、网络正常。", "网页打不开？检查安全组和 ufw 的 80/443，`systemctl status nginx`。", "不知道命令是干嘛的？复制给 AI，让它逐条解释再执行。"],
     quiz: "在任意一家云平台看一台最低配 Ubuntu 实例的价格（不用真买），写出你会选的系统版本。"
   });
 
