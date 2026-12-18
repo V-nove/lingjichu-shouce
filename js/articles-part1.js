@@ -249,19 +249,20 @@
   /* ---------- ch6 账号与安全 ---------- */
   A("email-google", {
     chapter: "ch6",
-    title: "注册邮箱和 Google 账号",
-    summary: "邮箱是什么、怎么注册 Gmail/Outlook，Google 账号注册会卡在哪。",
+    title: "注册邮箱和 Google 账号（没有 Gmail 也能用很多服务）",
+    summary: "邮箱是什么、怎么注册 Outlook/Gmail；没有 Gmail 怎么注册 ChatGPT 等网站，Google 账号到底什么时候才必须有。",
     time: "8 分钟",
-    result: "有一个能收邮件、能登录各种服务的邮箱。",
-    keywords: ["邮箱", "Gmail", "Google", "Outlook", "注册", "验证码"],
-    intro: "邮箱是网上账号的“身份证收件箱”，很重要。",
+    result: "有一个能收邮件、能登录各种服务的邮箱；知道没有 Gmail 时该换 Outlook 还是必须注册 Google 账号。",
+    keywords: ["邮箱", "Gmail", "Google", "谷歌邮箱", "没有Gmail", "没有谷歌邮箱", "Outlook", "注册", "验证码"],
+    intro: "邮箱是网上账号的“身份证收件箱”，很重要。没有 Gmail 先注册 Outlook 也能开始；只有 Google 自己的服务（例如 Gemini）通常必须有 Google 账号。",
     steps: [
       { title: "邮箱能干嘛", body: "收验证码、找回密码、发附件、注册网站。建议用 Gmail 或 Outlook 当主邮箱。", see: "你知道邮箱地址长什么样：name@gmail.com。" },
       { title: "注册 Outlook（国内容易）", body: "打开 outlook.com → 创建免费账户 → 输入用户名、密码 → 填姓名、生日、地区 → 输入验证码 → 完成。", see: "进入了 Outlook 邮箱页面。" },
+      { title: "没有 Gmail 怎么办", body: "没有 Gmail 不等于注册不了大部分网站。先用 Outlook 邮箱去注册；ChatGPT 这类平台通常也会显示“用邮箱 / Microsoft / Google 注册”，以页面实际为准。Google 账号主要在 Gemini、Google Drive、YouTube 等 Google 服务上是必需的；不用 Google 服务时可以先不注册。", see: "你知道什么时候用 Outlook，什么时候必须 Google 账号。" },
       { title: "注册 Google 账号", body: "打开 accounts.google.com → 创建账号 → 填姓、名、生日、性别 → 选用户名@gmail.com → 设密码 → 手机号验证 → 同意条款。国内网络/手机验证偶尔收不到码，可以换时间或换个网络再试。", see: "能进入 Google 服务的页面。" },
       { title: "保护邮箱", body: "绑定手机号、设置恢复邮箱、开启两步验证；记住密码；不要把邮箱验证码给别人。", see: "知道怎么找回密码。" }
     ],
-    stuck: ["手机号收不到验证码？检查短信拦截，或换时间/换号码。", "用户名被占用？加数字或换英文名。", "页面打不开？确认网络是否可达，换浏览器再试。"],
+    stuck: ["没有 Gmail？先注册 Outlook；不是所有网站都要 Gmail。", "手机号收不到验证码？检查短信拦截，或换时间/换号码。", "用户名被占用？加数字或换英文名。", "页面打不开？确认网络是否可达，换浏览器再试。"],
     quiz: "用邮箱给自己发一封带附件或图片的邮件。"
   });
 
