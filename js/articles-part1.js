@@ -250,7 +250,7 @@
   A("email-google", {
     chapter: "ch6",
     title: "注册邮箱和 Google 账号（没有 Gmail 也能用很多服务）",
-    summary: "邮箱是什么、怎么注册 Outlook/Gmail；没有 Gmail 怎么注册 ChatGPT 等网站，Google 账号到底什么时候才必须有。",
+    summary: "怎么注册 Outlook/Gmail；没有 Gmail 时该换什么。",
     time: "8 分钟",
     result: "有一个能收邮件、能登录各种服务的邮箱；知道没有 Gmail 时该换 Outlook 还是必须注册 Google 账号。",
     keywords: ["邮箱", "Gmail", "Google", "谷歌邮箱", "没有Gmail", "没有谷歌邮箱", "Outlook", "注册", "验证码"],
