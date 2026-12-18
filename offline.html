@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>零基础手册 · 从零开始，一步一步</title>
   <meta name="description" content="零基础电脑 + AI 教程。目标：把 AI 真正用起来——注册 API Key 接进工具，或开通月付费订阅，两条路都带你走通。">
-  <link rel="stylesheet" href="css/style.css?v=20261218i">
+  <link rel="stylesheet" href="css/style.css?v=20261218k">
 </head>
 <body>
   <header class="site-header">
@@ -3574,6 +3574,26 @@ window.WB = {
   }
 
   /* ---------- 文章页 ---------- */
+  var refTitleMap = null;
+  function linkArticleRefs(html) {
+    if (!html) return html;
+    if (!refTitleMap) {
+      refTitleMap = {};
+      Object.keys(WB.articles).forEach(function (id) {
+        var t = (WB.articles[id].title || "").trim();
+        if (!t) return;
+        refTitleMap[t] = id;
+        var base = t.split(/[：:（(]/)[0].trim();
+        if (base && !refTitleMap[base]) refTitleMap[base] = id;
+      });
+    }
+    return html.replace(/《([^《》]{1,60})》/g, function (m, name) {
+      var key = name.trim();
+      var id = refTitleMap[key] || refTitleMap[key.split(/[：:（(]/)[0].trim()];
+      return id ? '<a href="#/article/' + id + '">' + m + "</a>" : m;
+    });
+  }
+
   function renderArticle(id) {
     var a = article(id);
     if (!a) { app.innerHTML = notFound(); return; }
@@ -3613,12 +3633,12 @@ window.WB = {
           '<h3 class="step-title">' + esc(s.title) + "</h3>" +
           '<label class="step-check"><input type="checkbox" class="step-checkbox" data-article="' + id + '" data-step="' + i + '"' + (done ? " checked" : "") + "> 我做到了</label>" +
         "</div>" +
-        '<div class="step-body">' + (s.body || "") + "</div>" +
+        '<div class="step-body">' + linkArticleRefs(s.body || "") + "</div>" +
         (s.template
           ? '<div class="template-box"><pre>' + esc(s.template) + "</pre>" +
             '<button class="btn btn-ghost btn-sm" data-action="copy-template" data-article="' + id + '" data-step="' + i + '">复制这段话</button></div>'
           : "") +
-        (s.see ? '<div class="see"><b>你现在应该看到：</b>' + s.see + "</div>" : "") +
+        (s.see ? '<div class="see"><b>你现在应该看到：</b>' + linkArticleRefs(s.see) + "</div>" : "") +
         (s.tip ? '<div class="see"><b>提示：</b>' + esc(s.tip) + "</div>" : "") +
         "</div>";
     }).join("");
