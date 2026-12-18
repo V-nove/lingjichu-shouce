@@ -128,7 +128,7 @@
     keywords: ["ChatGPT", "OpenAI", "注册", "GPT", "怎么注册GPT", "没VPN", "没有VPN", "没VPS", "没有VPS", "没有Gmail", "没有谷歌邮箱", "没Gmail", "国外AI", "网络", "手机号", "DeepSeek"],
     intro: "先认准官网 chatgpt.com，别进“中文镜像/破解版”；先判断网络条件。",
     steps: [
-      { title: "先判断：你能不能打开官网", body: "直接在浏览器打开 chatgpt.com。如果打不开：OpenAI 官方服务在部分地区和网络不可达，这属于网络条件限制。注意：<b>VPS 不等于 VPN</b>，单独买一台 VPS 不会让网页能打开，别为了注册 ChatGPT 先买服务器。这种情况可以先不用注册 ChatGPT，直接用国内能访问的 AI：DeepSeek、通义、豆包、Kimi 等，见本站「先用上免费 AI」路线；等有可用网络时再回来看国外 AI。", see: "你能判断自己是“能打开官网”还是“打不开官网”，并知道打不开时先去用国内 AI。" },
+      { title: "先判断：你能不能打开官网", body: "直接在浏览器打开 chatgpt.com。如果打不开：OpenAI 官方服务在部分地区和网络不可达，这属于网络条件限制。注意：<b>VPS 不等于 VPN</b>，单独买一台 VPS 不会让网页能打开，别为了注册 ChatGPT 先买服务器。这种情况可以先不用注册 ChatGPT，直接用国内能访问的 AI：DeepSeek、通义、豆包、Kimi 等，见本站「先用上免费 AI」路线；等有可用网络时再回来看国外 AI。<br><a href=\"#/article/vpn-register\">想看 VPN 怎么选、怎么注册 →</a>", see: "你能判断自己是“能打开官网”还是“打不开官网”，并知道打不开时先去用国内 AI。" },
       { title: "没有 Gmail / 没有谷歌邮箱怎么办", body: "没有 Gmail 也能先试：ChatGPT 注册页通常支持用<b>邮箱</b>或第三方账号注册。你可以用免费 Outlook 邮箱（outlook.com 可注册，见《注册邮箱和 Google 账号》），或者已有的 Microsoft/Google 账号；以注册页实际显示的按钮为准。如果页面只让你用 Gmail，先注册 Outlook 再回来；不要把验证码、密码交给“代注册/共享号”卖家。", see: "你知道 Gmail 不是唯一选择，并能找到 Outlook 或第三方登录入口。" },
       { title: "认准官方入口", body: "浏览器输入 chatgpt.com（OpenAI 官网），或通过 OpenAI 官网首页进入。搜索结果里的“ChatGPT 中文版”大多是套壳站。", see: "页面是 OpenAI 的登录/注册页。" },
       { title: "注册账号", body: "点 Sign up，用邮箱（Gmail/Outlook）或 Google/Microsoft 账号注册，设密码；按提示完成邮箱/手机号验证。没有可用手机号时，注册会卡在验证这一步；让家长协助或先用国内 AI，不要买共享号。", see: "进入 ChatGPT 对话界面。" },
@@ -149,7 +149,7 @@
     keywords: ["没VPN", "没有VPN", "没VPS", "没有VPS", "没Gmail", "没有Gmail", "没有谷歌邮箱", "谷歌邮箱", "没外币卡", "没卡", "未成年", "注册", "ChatGPT", "Gemini", "AI"],
     intro: "缺条件时先按情况选下一步，别先花钱。",
     steps: [
-      { title: "没 VPN / 没 VPS，官网打不开", body: "先直接在浏览器打开 chatgpt.com、gemini.google.com 或 claude.ai。打不开就是当前网络不可达；<b>VPS 只是租来的远程电脑，不等于 VPN</b>，买 VPS 不会自动让这些网站打开，别先花这笔钱。这种情况先用国内能访问的 AI：DeepSeek、通义、豆包、Kimi，见本站「先用上免费 AI」路线，等网络条件允许再看国外平台。", see: "知道自己能不能打开官网；打不开时能说出一个国内替代。" },
+      { title: "没 VPN / 没 VPS，官网打不开", body: "先直接在浏览器打开 chatgpt.com、gemini.google.com 或 claude.ai。打不开就是当前网络不可达；<b>VPS 只是租来的远程电脑，不等于 VPN</b>，买 VPS 不会自动让这些网站打开，别先花这笔钱。这种情况先用国内能访问的 AI：DeepSeek、通义、豆包、Kimi，见本站「先用上免费 AI」路线，等网络条件允许再看国外平台。<br><a href=\"#/article/vpn-register\">想看 VPN 怎么选、怎么注册 →</a>", see: "知道自己能不能打开官网；打不开时能说出一个国内替代。" },
       { title: "没 Gmail / 没谷歌邮箱", body: "Google 自己的服务（Gemini、YouTube、Google Drive）需要 Google 账号；ChatGPT 等平台通常支持普通邮箱或 Microsoft/Google 第三方登录，以注册页按钮为准。没有 Gmail 可以先注册免费的 Outlook 邮箱（outlook.com），教程见《注册邮箱和 Google 账号》。不要把验证码、密码交给代注册或共享号卖家。", see: "知道先试 Outlook 或第三方登录，而不是卡在 Gmail 上。" },
       { title: "没手机号 / 验证码收不到", body: "按官方页面提供的验证方式操作；收不到码可以换时间再试，或让家长用自己的手机号协助。不要买接码号、共享号或让人代注册。还是过不了验证，就先用国内 AI，不要反复试到账号被风控。", see: "能说出一个不买接码的替代办法。" },
       { title: "没外币卡 / 没卡", body: "先用免费版。月付费订阅和 API 是两套计费，可以以后再说；没有国际卡不是用 AI 的门槛。不要急着买代充、共享号或来源不明的中转，容易丢钱和丢账号。", see: "知道先用免费版，付费可以以后再说。" },
