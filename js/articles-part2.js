@@ -128,7 +128,7 @@
     keywords: ["ChatGPT", "OpenAI", "注册", "GPT", "怎么注册GPT", "没VPN", "没有VPN", "没VPS", "没有VPS", "没有Gmail", "没有谷歌邮箱", "没Gmail", "国外AI", "网络", "手机号", "DeepSeek"],
     intro: "先认准官网 chatgpt.com，别进“中文镜像/破解版”；先判断网络条件。",
     steps: [
-      { title: "先判断：你能不能打开官网", body: "直接在浏览器打开 chatgpt.com。如果打不开：OpenAI 官方服务在部分地区和网络不可达，这属于网络条件限制。注意：<b>VPS 不等于 VPN</b>，单独买一台 VPS 不会让网页能打开，别为了注册 ChatGPT 先买服务器。这种情况先不用折腾，直接用国内能访问的 AI：DeepSeek、通义、豆包、Kimi 等，见本站「先用上免费 AI」路线；等你有可用网络时再回来看国外 AI。", see: "你能判断自己是“能打开官网”还是“打不开官网”，并知道打不开时先去用国内 AI。" },
+      { title: "先判断：你能不能打开官网", body: "直接在浏览器打开 chatgpt.com。如果打不开：OpenAI 官方服务在部分地区和网络不可达，这属于网络条件限制。注意：<b>VPS 不等于 VPN</b>，单独买一台 VPS 不会让网页能打开，别为了注册 ChatGPT 先买服务器。这种情况可以先不用注册 ChatGPT，直接用国内能访问的 AI：DeepSeek、通义、豆包、Kimi 等，见本站「先用上免费 AI」路线；等有可用网络时再回来看国外 AI。", see: "你能判断自己是“能打开官网”还是“打不开官网”，并知道打不开时先去用国内 AI。" },
       { title: "没有 Gmail / 没有谷歌邮箱怎么办", body: "没有 Gmail 也能先试：ChatGPT 注册页通常支持用<b>邮箱</b>或第三方账号注册。你可以用免费 Outlook 邮箱（outlook.com 可注册，见《注册邮箱和 Google 账号》），或者已有的 Microsoft/Google 账号；以注册页实际显示的按钮为准。如果页面只让你用 Gmail，先注册 Outlook 再回来；不要把验证码、密码交给“代注册/共享号”卖家。", see: "你知道 Gmail 不是唯一选择，并能找到 Outlook 或第三方登录入口。" },
       { title: "认准官方入口", body: "浏览器输入 chatgpt.com（OpenAI 官网），或通过 OpenAI 官网首页进入。搜索结果里的“ChatGPT 中文版”大多是套壳站。", see: "页面是 OpenAI 的登录/注册页。" },
       { title: "注册账号", body: "点 Sign up，用邮箱（Gmail/Outlook）或 Google/Microsoft 账号注册，设密码；按提示完成邮箱/手机号验证。没有可用手机号时，注册会卡在验证这一步；让家长协助或先用国内 AI，不要买共享号。", see: "进入 ChatGPT 对话界面。" },
