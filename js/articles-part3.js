@@ -30,7 +30,7 @@
   A("readme", {
     chapter: "ch14",
     title: "看懂 GitHub 仓库页面和 README",
-    summary: "README、Star、Fork、Issue、Releases、clone/下载 zip，都是什么意思。",
+    summary: "README、Star、Fork、Issue、Releases、clone/下载 zip。",
     time: "6 分钟",
     result: "看到一个 GitHub 项目，知道怎么读、怎么下载、怎么判断靠不靠谱。",
     keywords: ["GitHub", "README", "Release", "clone", "下载", "Star", "Fork", "Issue"],
@@ -210,7 +210,7 @@
   A("selfhost", {
     chapter: "ch16",
     title: "自建博客和网盘（入门路线）",
-    summary: "WordPress / Hugo 博客，Nextcloud / Alist 网盘，Docker 部署思路。",
+    summary: "WordPress/Hugo 博客、Nextcloud/Alist 网盘、Docker 部署。",
     time: "8 分钟",
     result: "知道自建服务大概怎么搭，能跟着教程在 VPS 上跑起一个服务。",
     keywords: ["自建", "博客", "网盘", "Nextcloud", "Alist", "WordPress", "Docker"],
