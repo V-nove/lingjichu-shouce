@@ -114,7 +114,7 @@
       return '<a href="' + l.href + '" class="' + (active ? "active" : "") + '">' + l.label + "</a>";
     }).join("");
     var modeBtn = document.getElementById("modeToggle");
-    modeBtn.textContent = state.mode === "simple" ? "完整模式" : "小白模式";
+    modeBtn.textContent = state.mode === "simple" ? "完整模式" : "简洁模式";
     var themeBtn = document.getElementById("themeToggle");
     themeBtn.innerHTML = icon(state.theme === "dark" ? "sun" : "moon") + (state.theme === "dark" ? " 浅色" : " 深色");
   }
