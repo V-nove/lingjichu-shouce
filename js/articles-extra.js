@@ -180,6 +180,7 @@
     keywords: ["VPN", "VPS", "Mullvad", "Proton VPN", "Vultr", "DigitalOcean", "Hetzner", "RackNerd", "服务器", "代理", "节点"],
     steps: [
       { title: "一句话分清", body: "<b>VPN</b> 是一种加密通道服务：装好客户端点一下，流量经 VPN 服务器转发，主要用来保护连接、隐藏出口位置。<b>VPS</b> 是租来的一台远程电脑：给你管理员权限，能在上面装网站、跑程序、搭服务。<b>VPS 本身不是 VPN</b>，买了服务器不会自动变出 VPN，要自己装软件。<br>还有“代理/机场”：只转发部分流量，配置门槛比 VPN 客户端高。", see: "你能说出“VPN 是通道，VPS 是电脑”。" },
+      { title: "按需求选：一张表看清区别", body: "<ul><li><b>给你什么</b>：VPN 给你一个连接入口；VPS 给你一台能登录的远程电脑（root/管理员权限）。</li><li><b>怎么用</b>：VPN 下载客户端→登录→点连接；VPS 用 SSH 登录→装软件→运行服务。</li><li><b>适合做什么</b>：VPN 用来加密连接/换出口；VPS 用来放网站、跑脚本、学 Linux、搭 Docker。</li><li><b>收费</b>：VPN 按订阅月/年付费；VPS 按小时或按月，注意续费价；不用时 VPS 要主动删除实例。</li><li><b>怎么选</b>：只想保护上网 → 买 VPN；想建站或学服务器 → 买 VPS；两样都要 → 分开买。不要为了“顺便有 VPN”买 VPS，再自己折腾搭建。</li></ul>", see: "能按自己的目的说出该买 VPN 还是 VPS。" },
       { title: "常见的 VPN 服务", body: "<ul><li><b>Mullvad</b>：付费、隐私导向，注册不要求邮箱，支持多平台。</li><li><b>Proton VPN</b>：有免费档（速度和节点有限），付费版功能更多。</li><li><b>NordVPN、ExpressVPN、Surfshark</b>：常见商业 VPN，客户端简单、设备数多。</li></ul>选的时候看：是否记录日志、价格和退款、同时设备数、速度节点。别用来历不明的免费 VPN，可能卖数据或弹广告。", see: "你能说出两家 VPN 和它们的区别。" },
       { title: "常见的 VPS 服务商", body: "<ul><li><b>Vultr / DigitalOcean</b>：按小时或按月计费、机房多，适合新手试手。</li><li><b>Hetzner</b>：欧洲机房，性价比高。</li><li><b>RackNerd / BandwagonHost</b>：低价年付方案常见，带宽/续费价要看清。</li><li><b>Oracle Cloud 免费层</b>：有免费额度，但通常要绑卡验证。</li><li><b>阿里云 / 腾讯云</b>：国内访问快，需要实名，网站要备案。</li></ul>", see: "你能说出两家 VPS 和它们的特点。" },
       { title: "你该选哪个", body: "<ul><li>只想保护上网、换个出口、不想配置 → 商业 VPN 订阅。</li><li>想搭网站、跑脚本、学 Linux → 买 VPS。</li><li>想自己搭 VPN → 买 VPS + 自己装软件：需要技术和安全维护，新手可以先从商业 VPN 开始。</li></ul><p><a href=\"#/article/vpn-register\">具体怎么选、怎么注册 VPN →</a></p>", see: "你能对号入座说出自己该买哪一种。" },
@@ -215,22 +216,23 @@
   A("vps-setup", {
     chapter: "ch16",
     title: "VPS 从买到用：新手完整流程（推荐 + 搭建）",
-    summary: "选服务商 → 开机器 → SSH 登录 → 基础安全 → 部署第一个服务。",
-    time: "10 分钟",
+    summary: "选服务商 → 开机器 → SSH 登录 → 基础安全 → 部署第一个服务 → 日常使用。",
+    time: "14 分钟",
     status: "ready",
-    intro: "VPS 就是租来的一台远程电脑。这篇从“买哪家”到“跑起第一个服务”走一遍。",
-    result: "能自己买一台 VPS、SSH 登录、做基础安全，并部署一个网页服务。",
-    keywords: ["VPS", "搭建", "Vultr", "DigitalOcean", "Hetzner", "RackNerd", "阿里云", "腾讯云", "SSH", "Nginx", "安全组"],
+    intro: "VPS 是租来的远程电脑；从买哪家到跑起第一个服务，一步步走。",
+    result: "能买一台最低配 VPS、SSH 登录、部署 Nginx 并做日常维护。",
+    keywords: ["VPS", "搭建", "VPS怎么用", "Vultr", "DigitalOcean", "Hetzner", "RackNerd", "阿里云", "腾讯云", "SSH", "Nginx", "安全组"],
     steps: [
-      { title: "先选一家（推荐）", body: "<ul><li><b>新手试手</b>：Vultr 或 DigitalOcean，按小时/月计费，开机器快，用完可以删。</li><li><b>便宜长期</b>：Hetzner（欧洲）、RackNerd（年付）。</li><li><b>国内访问为主</b>：阿里云 / 腾讯云（需实名；放网站要做备案）。</li><li><b>只是练习</b>：买最低配（1 核 / 1GB 左右），系统选 <b>Ubuntu 22.04 / 24.04 LTS</b>，机房选离你近的。</li></ul>", see: "你在服务商页面看到配置、系统和价格，选好了最低配。" },
-      { title: "创建实例", body: "注册 → 创建/部署新服务器 → 选 Ubuntu → 选最低配 → 设置 root 密码，或者填你的 SSH 公钥 → 创建。等状态变成 Running，记下<b>公网 IP</b>。", see: "控制台里出现一台运行中的实例，有一串 IP 地址。" },
-      { title: "放行端口", body: "到云控制台的<b>安全组 / 防火墙</b>，放行 <b>22</b>（SSH）、<b>80</b>（HTTP）、<b>443</b>（HTTPS）。其他端口先别开。", see: "安全组里有 22、80、443 三条入站规则。" },
-      { title: "SSH 登录", body: "Windows 打开 PowerShell，输入：<b>ssh root@你的IP</b>（有的系统用户名是 ubuntu）。第一次会问是否信任，输入 yes；再输密码（屏幕上不显示，正常）。登录后先更新系统：<b>apt update &amp;&amp; apt upgrade -y</b>。", see: "命令行提示符变成 root@主机名:~#，说明连上了。" },
-      { title: "基础安全", body: "<ul><li>改强密码：<b>passwd</b>。</li><li>更稳的做法：用 SSH 密钥登录，然后在 /etc/ssh/sshd_config 里关掉密码登录。</li><li>开系统防火墙：<b>ufw allow 22/80/443</b>，再 <b>ufw enable</b>。</li><li>不要裸奔：别对公网开放所有端口，别用弱密码。</li></ul>", see: "你能用密钥登录，并且只开放了需要的端口。" },
-      { title: "部署第一个服务（Nginx）", body: "在服务器上运行：<b>apt install nginx -y</b>；然后在浏览器打开 <b>http://你的IP</b>，看到 Nginx 欢迎页就成功了。之后可以买域名、用 Caddy/Nginx 配 HTTPS，或用 Docker 部署别的服务。", see: "浏览器显示 Nginx 欢迎页。" },
-      { title: "不用了记得删", body: "按小时计费的实例不用时，到控制台销毁实例，避免一直扣费；重要数据先备份。", see: "控制台里这台实例已删除。" }
+      { title: "先选一家（推荐）", body: "<ul><li><b>新手试手</b>：Vultr 或 DigitalOcean，按小时/月计费，开机器快，用完可以删。</li><li><b>便宜长期</b>：Hetzner（欧洲）、RackNerd（年付）；注意续费价和线路。</li><li><b>国内访问为主</b>：阿里云/腾讯云（需实名；放网站要做备案）。</li></ul>只是练习就买最低配：<b>1 核 / 1GB 内存 / 20–40GB 硬盘</b>，系统选 <b>Ubuntu 22.04 / 24.04 LTS</b>，机房选离你近的。", see: "你能在页面上说出配置、系统和价格。" },
+      { title: "注册并创建实例", body: "1. 在服务商官网注册账号，完成邮箱验证；国内云按提示实名认证。<br>2. 进控制台点 <b>Deploy / 创建实例</b>。<br>3. 依次选：地区 → Ubuntu → 最低配套餐 → 认证方式（设置 root 密码，或填你的 SSH 公钥）→ 创建。<br>4. 没有卡或未成年先问家长；没有支付方式就先不买。<br>等状态变成 <b>Running</b>，复制下来<b>公网 IP</b>。", see: "实例状态为 Running，能复制一串公网 IP。" },
+      { title: "放行端口：云安全组 + 系统防火墙", body: "先到云控制台的<b>安全组/防火墙</b>添加入站规则：<b>22</b>（SSH）、<b>80</b>（HTTP）、<b>443</b>（HTTPS），其他端口先不开。注意：控制台安全组和系统里的 ufw 是两层，两层都要允许对应端口。", see: "安全组里有 22、80、443 三条入站规则。" },
+      { title: "SSH 登录", body: "Windows 10/11 打开 PowerShell（没有 ssh 就去“可选功能”安装 OpenSSH 客户端），输入：<b>ssh root@你的IP</b>（有的系统用户名是 ubuntu）。第一次会问是否信任，输入 <b>yes</b>；再输密码（屏幕上不显示）。登录后运行：<b>apt update &amp;&amp; apt upgrade -y</b>。", see: "提示符变成 root@主机名:~#，说明连上了。" },
+      { title: "基础安全：改密码、开防火墙", body: "<ul><li>改密码：输入 <b>passwd</b>，按提示输入两遍新密码。</li><li>系统防火墙：<b>ufw allow 22/80/443</b>，再 <b>ufw enable</b>；用 <b>ufw status</b> 检查。</li><li>更稳的做法：按《SSH 登录服务器》配置密钥登录，确认密钥能登后再关闭密码登录。</li><li>不要对公网开放全部端口，不要用弱密码。</li></ul>", see: "能用新密码登录，ufw 显示 22/80/443 为 ALLOW。" },
+      { title: "部署第一个服务（Nginx）", body: "1. 在服务器上运行：<b>apt install nginx -y</b>。<br>2. 检查服务：<b>systemctl status nginx</b>，看到 active (running) 即可。<br>3. 浏览器打开 <b>http://你的公网IP</b>，看到“Welcome to nginx”就成功了。<br>4. 打不开：依次检查实例是否 Running、安全组 80 是否放行、ufw 是否允许 80、Nginx 是否在运行。", see: "浏览器显示 Nginx 欢迎页。" },
+      { title: "日常怎么用：最常用的六件事", body: "<ul><li>看剩余空间：<b>df -h</b>；看内存：<b>free -h</b>。</li><li>看网站文件：<b>ls /var/www/html</b>；编辑首页：<b>nano /var/www/html/index.html</b>。</li><li>改完重启：<b>systemctl restart nginx</b>。</li><li>看报错日志：<b>journalctl -u nginx -n 50</b>。</li><li>本地传文件（PowerShell）：<b>scp .\index.html root@你的IP:/var/www/html/</b>。</li><li>更新系统：<b>apt update &amp;&amp; apt upgrade -y</b>；不用了回控制台销毁实例，避免继续扣费。</li></ul>", see: "能完成一次修改首页并刷新浏览器看到变化。" },
+      { title: "下一步", body: "域名解析看《域名与 DNS》；免费 HTTPS 可用 Certbot（Let's Encrypt）或 Caddy；部署更多服务看《Docker 入门》和《自建博客和网盘》。重要数据定期备份到本地或网盘。", see: "知道下一步该看哪篇文章。" }
     ],
-    stuck: ["SSH 连不上？检查 IP、安全组 22 端口、密码或密钥。", "apt 报错？先确认系统已经更新、网络正常。", "不知道命令是干嘛的？复制给 AI，让它逐条解释再执行。"],
+    stuck: ["SSH 连不上？检查 IP、安全组 22 端口、密码或密钥。", "apt 报错？先确认系统已经更新、网络正常。", "网页打不开？检查安全组和 ufw 的 80/443，`systemctl status nginx`。", "不知道命令是干嘛的？复制给 AI，让它逐条解释再执行。"],
     quiz: "在任意一家云平台看一台最低配 Ubuntu 实例的价格（不用真买），写出你会选的系统版本。"
   });
 
