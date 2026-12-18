@@ -219,11 +219,12 @@
         '</div>' +
         '<div class="hero-visual" aria-hidden="true">' +
           '<div class="mock-window">' +
-            '<div class="mock-bar"><i></i><i></i><i></i><span>新手路线 · 第 3 / 5 篇</span></div>' +
+            '<div class="mock-bar"><i></i><i></i><i></i><span>新手路线 · 示例画面</span></div>' +
+            '<div class="mock-note" style="font-size:11px;color:#6a7390;padding:2px 4px 8px;line-height:1.4">示例画面，不是你的真实进度；真实进度在「引导」里。</div>' +
             '<div class="mock-progress"><i></i></div>' +
-            '<div class="mock-step done"><b>✓</b><span>认识你的电脑</span><em>已完成</em></div>' +
-            '<div class="mock-step done"><b>✓</b><span>文件放哪儿</span><em>已完成</em></div>' +
-            '<div class="mock-step doing"><b>3</b><span>为什么要压缩</span><em>进行中</em></div>' +
+            '<div class="mock-step done"><b>✓</b><span>认识你的电脑</span><em>示例</em></div>' +
+            '<div class="mock-step done"><b>✓</b><span>文件放哪儿</span><em>示例</em></div>' +
+            '<div class="mock-step doing"><b>3</b><span>为什么要压缩</span><em>示例</em></div>' +
             '<div class="mock-step"><b>4</b><span>3 分钟用上免费 AI</span><em></em></div>' +
             '<div class="mock-step"><b>5</b><span>不会就问 AI</span><em></em></div>' +
             '<div class="mock-see"><b>你现在应该看到：</b>右键菜单里多了 “7-Zip” 选项</div>' +
@@ -559,6 +560,14 @@
     "解压": ["压缩", "zip"],
     "图片": ["img", "格式"],
     "邮箱": ["email", "gmail", "outlook"],
+    "注册": ["账号", "sign up", "忘记密码", "验证码"],
+    "咋注册": ["注册", "账号"],
+    "怎么注册": ["注册", "账号"],
+    "没gmail": ["outlook", "邮箱"],
+    "没谷歌": ["outlook", "邮箱", "google"],
+    "没网": ["网络", "打不开", "不可达"],
+    "没卡": ["免费", "订阅", "国际支付"],
+    "未成年": ["年龄", "监护人", "家长"],
     "chatgpt": ["gpt", "openai"],
     "gpt": ["chatgpt", "openai"],
     "gemini": ["google"],
