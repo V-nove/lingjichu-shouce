@@ -123,18 +123,19 @@
   A("proxy-vpn-vps", {
     chapter: "ch4",
     title: "代理、VPN、VPS 的区别",
-    summary: "三个经常被混用的词，用一句话分清。",
-    time: "4 分钟",
-    result: "别人说“节点”“机场”“服务器”时你知道大概在说什么。",
-    keywords: ["代理", "VPN", "VPS", "节点", "机场", "服务器", "梯子"],
-    intro: "这三个词完全不是一回事，别被绕晕。",
+    summary: "代理、VPN、VPS 分别是什么、区别和怎么选。",
+    time: "6 分钟",
+    result: "能分清三个词，知道自己的需求该买哪一种。",
+    keywords: ["代理", "VPN", "VPS", "VPS和VPN区别", "节点", "机场", "服务器", "梯子"],
+    intro: "代理是转发，VPN 是加密通道，VPS 是远程电脑。",
     steps: [
-      { title: "代理（Proxy）", body: "帮你把网络请求转发出去的中转服务。常听到的“节点”“机场”“订阅”都跟代理服务有关。", see: "你能说出“代理是中转”。" },
-      { title: "VPN", body: "虚拟专用网络：把设备和远端服务器之间的连接加密，常用于远程办公或校园网接入。", see: "你能说出“VPN 是加密通道”。" },
-      { title: "VPS", body: "Virtual Private Server，租来的一台远程电脑（服务器），可以放在机房一直运行网站、服务或代理程序。它本身只是台电脑。", see: "你能说出“VPS 是租的远程电脑”。" },
-      { title: "不要混", body: "“VPS”不是“VPN”；“代理”也不是“服务器”。以后看到教程里的词，先分清。", see: "能举例：租 VPS 来搭网站 ≠ 开 VPN。" }
+      { title: "代理（Proxy）", body: "帮你把网络请求转发出去的中转服务，通常只管某个应用或某些流量。常听到的“节点”“机场”“订阅”多和代理服务有关。它不给你一台能登录的电脑。", see: "能说出“代理是中转”。" },
+      { title: "VPN", body: "虚拟专用网络：在设备和远端服务器之间建立加密连接，常用于远程办公、校园网接入或隐私保护。用法通常是装客户端→登录→连接，给你一条通道，不给你服务器管理员权限。", see: "能说出“VPN 是加密通道”。" },
+      { title: "VPS", body: "Virtual Private Server，租来的一台远程电脑（服务器），给你 root/管理员权限，可以在上面装网站、程序、Docker，也可以安装别的服务。VPS 本身只是台电脑。", see: "能说出“VPS 是租的远程电脑”。" },
+      { title: "一张表分清楚", body: "<ul><li><b>代理</b>：转发部分请求；不给你远程电脑。</li><li><b>VPN</b>：加密连接通道；客户端一键连接。</li><li><b>VPS</b>：一台远程电脑；用 SSH 登录，自己装软件。</li><li><b>关系</b>：VPS 可以拿来搭代理或 VPN 程序，但不是买来就自动有 VPN。</li></ul>", see: "能举例：租 VPS 来搭网站 ≠ 开 VPN。" },
+      { title: "该怎么选", body: "<ul><li>只想保护上网、换出口 → 买正规 VPN 服务。</li><li>想放网站、跑脚本、学 Linux → 买 VPS。</li><li>只是访问国外网页、又不想配置 → 先看《VPN 怎么选、怎么注册》。</li><li>只想看教程或用国内 AI → 不用买 VPN 或 VPS。</li></ul>", see: "能按目的说出该买 VPN 还是 VPS。" }
     ],
-    stuck: ["听到“机场”不明白？指提供代理节点的订阅服务，选这类服务要注意安全与合规。", "想搭网站买什么？买 VPS，不是买 VPN。"],
+    stuck: ["听到“机场”不明白？指提供代理节点的订阅服务，选这类服务要注意安全与合规。", "想搭网站买什么？买 VPS，不是买 VPN。", "想看具体对比和服务商示例？看《VPN 和 VPS 有什么区别？》和《VPN 怎么选、怎么注册》。"],
     quiz: "用一句话分别解释代理、VPN、VPS。"
   });
 
@@ -249,20 +250,21 @@
   /* ---------- ch6 账号与安全 ---------- */
   A("email-google", {
     chapter: "ch6",
-    title: "注册邮箱和 Google 账号（没有 Gmail 也能用很多服务）",
-    summary: "怎么注册 Outlook/Gmail；没有 Gmail 时该换什么。",
-    time: "8 分钟",
-    result: "有一个能收邮件、能登录各种服务的邮箱；知道没有 Gmail 时该换 Outlook 还是必须注册 Google 账号。",
-    keywords: ["邮箱", "Gmail", "Google", "谷歌邮箱", "没有Gmail", "没有谷歌邮箱", "Outlook", "注册", "验证码"],
-    intro: "邮箱是网上账号的“身份证收件箱”，很重要。没有 Gmail 先注册 Outlook 也能开始；只有 Google 自己的服务（例如 Gemini）通常必须有 Google 账号。",
+    title: "注册邮箱和 Google 账号（Gmail / Outlook 详细步骤）",
+    summary: "Gmail、Outlook 从打开网页到收到验证码的详细步骤；没有 Gmail 怎么办。",
+    time: "10 分钟",
+    result: "能注册一个能收邮件的邮箱；知道 Gmail 注册卡在哪一步。",
+    keywords: ["邮箱", "Gmail", "Google", "谷歌邮箱", "注册谷歌邮箱", "没有Gmail", "没有谷歌邮箱", "Outlook", "注册", "验证码"],
+    intro: "邮箱用来收验证码、找回密码；没有 Gmail 可以先注册 Outlook。",
     steps: [
-      { title: "邮箱能干嘛", body: "收验证码、找回密码、发附件、注册网站。建议用 Gmail 或 Outlook 当主邮箱。", see: "你知道邮箱地址长什么样：name@gmail.com。" },
-      { title: "注册 Outlook（国内容易）", body: "打开 outlook.com → 创建免费账户 → 输入用户名、密码 → 填姓名、生日、地区 → 输入验证码 → 完成。", see: "进入了 Outlook 邮箱页面。" },
-      { title: "没有 Gmail 怎么办", body: "没有 Gmail 不等于注册不了大部分网站。先用 Outlook 邮箱去注册；ChatGPT 这类平台通常也会显示“用邮箱 / Microsoft / Google 注册”，以页面实际为准。Google 账号主要在 Gemini、Google Drive、YouTube 等 Google 服务上是必需的；不用 Google 服务时可以先不注册。", see: "你知道什么时候用 Outlook，什么时候必须 Google 账号。" },
-      { title: "注册 Google 账号", body: "打开 accounts.google.com → 创建账号 → 填姓、名、生日、性别 → 选用户名@gmail.com → 设密码 → 手机号验证 → 同意条款。国内网络/手机验证偶尔收不到码，可以换时间或换个网络再试。", see: "能进入 Google 服务的页面。" },
-      { title: "保护邮箱", body: "绑定手机号、设置恢复邮箱、开启两步验证；记住密码；不要把邮箱验证码给别人。", see: "知道怎么找回密码。" }
+      { title: "先选邮箱：Gmail 还是 Outlook", body: "两个都能注册网站、收验证码。<b>Gmail</b>（@gmail.com）属于 Google 账号，注册 Gemini、YouTube、Google Drive 时必须有；<b>Outlook</b>（@outlook.com）注册门槛低，国内更容易打开。没有 Gmail 不影响注册大多数网站；需要 Google 账号时再注册 Gmail。", see: "能说出 Gmail 和 Outlook 分别什么时候用。" },
+      { title: "注册 Outlook（国内更容易）", body: "1. 浏览器打开 <b>outlook.com</b> → 点“创建免费账户”。<br>2. 输入想要的邮箱名（被占用就换一个），点下一步。<br>3. 设置密码（至少 8 位，大小写字母+数字）→ 填姓、名、出生日期、国家/地区。<br>4. 可能要输入验证码、完成人机验证；按提示收邮件或短信。<br>5. 完成后进入 Outlook 收件箱，记下邮箱地址。", see: "能进入 outlook.com 邮箱首页，看到收件箱。" },
+      { title: "注册 Google 账号：从官网开始", body: "1. 浏览器打开 <b>accounts.google.com</b>（或 google.com → Sign in → Create account → For my personal use）。<br>2. 填姓、名 → 下一步；填性别、出生日期 → 下一步（生日填真实信息，未成年先问家长）。<br>3. 选 Gmail 地址：输入你想要的英文名，被占用就点系统推荐的或加数字。<br>4. 设密码 → 下一步。", see: "看到“Choose your Gmail address / 选择您的 Gmail 地址”或密码页面。" },
+      { title: "手机验证和恢复方式", body: "Google 通常会要求手机号验证：选国家/地区 → 输入手机号 → 收到验证码后填入。收不到码：检查短信拦截，等 1～2 分钟再点重发，或换时间/换一个网络再试。没有可用手机号时，注册会卡在验证；<b>先问家长能不能协助</b>，不要买接码号或共享账号。随后可添加恢复邮箱（可以填刚才的 Outlook 邮箱），勾选同意条款，完成注册。", see: "验证码通过，页面进入 Gmail/Google 账号。" },
+      { title: "注册完先做三件事", body: "1. 打开 <b>mail.google.com</b> 或 Gmail App，确认能收邮件。<br>2. 进入账号安全设置，绑定恢复邮箱和手机号（按实际情况）。<br>3. 开启两步验证（2FA），保存恢复码；不要把验证码、密码发给任何人。", see: "能登录 Gmail，知道恢复邮箱和 2FA 在哪里。" },
+      { title: "打不开 Google 页面怎么办", body: "如果 accounts.google.com 或 mail.google.com 在当前网络打不开，注册 Google 账号这一步就进行不了；这不是邮箱名或密码的问题。先用 Outlook 完成其他网站注册，Google 服务等有可用网络时再说。<br><a href=\"#/article/vpn-register\">想看 VPN 怎么选、怎么注册 →</a>", see: "知道是网络到不了还是账号出了问题。" }
     ],
-    stuck: ["没有 Gmail？先注册 Outlook；不是所有网站都要 Gmail。", "手机号收不到验证码？检查短信拦截，或换时间/换号码。", "用户名被占用？加数字或换英文名。", "页面打不开？确认网络是否可达，换浏览器再试。"],
+    stuck: ["没有 Gmail？先注册 Outlook；不是所有网站都要 Gmail。", "谷歌邮箱用户名被占用？加数字、英文名或点推荐地址。", "手机号收不到验证码？检查短信拦截，等一会重发，或让家长协助；不要买接码号。", "页面打不开？确认网络是否可达，换浏览器或换时间再试。"],
     quiz: "用邮箱给自己发一封带附件或图片的邮件。"
   });
 
