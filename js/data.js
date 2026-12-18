@@ -28,6 +28,13 @@ window.WB = {
       steps: ["first-ai", "ask-ai"]
     },
     {
+      id: "gpt",
+      icon: "chat",
+      title: "我就要用上 ChatGPT",
+      desc: "先判断网络和账号条件，准备邮箱，再注册并发出第一句话。",
+      steps: ["ai-conditions", "email-google", "chatgpt-guide"]
+    },
+    {
       id: "dsh",
       icon: "key",
       title: "路线 A：API Key 注册并接上",
