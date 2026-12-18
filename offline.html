@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>零基础手册 · 从零开始，一步一步</title>
   <meta name="description" content="零基础电脑 + AI 教程。目标：把 AI 真正用起来——注册 API Key 接进工具，或开通月付费订阅，两条路都带你走通。">
-  <link rel="stylesheet" href="css/style.css?v=20261218k">
+  <link rel="stylesheet" href="css/style.css?v=20261218l">
 </head>
 <body>
   <header class="site-header">
@@ -63,6 +63,13 @@ window.WB = {
       title: "先认识 AI（免费网页版）",
       desc: "先用免费网页版聊两句，之后再去接 API 或开月付。",
       steps: ["first-ai", "ask-ai"]
+    },
+    {
+      id: "gpt",
+      icon: "chat",
+      title: "我就要用上 ChatGPT",
+      desc: "先判断网络和账号条件，准备邮箱，再注册并发出第一句话。",
+      steps: ["ai-conditions", "email-google", "chatgpt-guide"]
     },
     {
       id: "dsh",
@@ -1228,19 +1235,21 @@ window.WB = {
   A("chatgpt-guide", {
     chapter: "ch10",
     title: "ChatGPT 怎么注册和使用",
-    summary: "官网、注册、条件自查；没 VPN/VPS、没 Gmail 怎么办。",
-    time: "8 分钟",
-    result: "知道能不能用；不能用知道该换什么。",
+    summary: "从打开官网到发出第一句的逐步清单；卡在哪一步就看对应处理。",
+    time: "12 分钟",
+    result: "能打开 ChatGPT 并进入对话；不能打开时知道该看哪篇。",
     keywords: ["ChatGPT", "OpenAI", "注册", "GPT", "怎么注册GPT", "没VPN", "没有VPN", "没VPS", "没有VPS", "没有Gmail", "没有谷歌邮箱", "没Gmail", "国外AI", "网络", "手机号", "DeepSeek"],
     intro: "先认准官网 chatgpt.com，别进“中文镜像/破解版”；先判断网络条件。",
     steps: [
-      { title: "先判断：你能不能打开官网", body: "直接在浏览器打开 chatgpt.com。如果打不开：OpenAI 官方服务在部分地区和网络不可达，这属于网络条件限制。注意：<b>VPS 不等于 VPN</b>，单独买一台 VPS 不会让网页能打开，别为了注册 ChatGPT 先买服务器。这种情况可以先不用注册 ChatGPT，直接用国内能访问的 AI：DeepSeek、通义、豆包、Kimi 等，见本站「先用上免费 AI」路线；等有可用网络时再回来看国外 AI。<br><a href=\"#/article/vpn-register\">想看 VPN 怎么选、怎么注册 →</a>", see: "你能判断自己是“能打开官网”还是“打不开官网”，并知道打不开时先去用国内 AI。" },
-      { title: "没有 Gmail / 没有谷歌邮箱怎么办", body: "没有 Gmail 也能先试：ChatGPT 注册页通常支持用<b>邮箱</b>或第三方账号注册。你可以用免费 Outlook 邮箱（outlook.com 可注册，见《注册邮箱和 Google 账号》），或者已有的 Microsoft/Google 账号；以注册页实际显示的按钮为准。如果页面只让你用 Gmail，先注册 Outlook 再回来；不要把验证码、密码交给“代注册/共享号”卖家。", see: "你知道 Gmail 不是唯一选择，并能找到 Outlook 或第三方登录入口。" },
-      { title: "认准官方入口", body: "浏览器输入 chatgpt.com（OpenAI 官网），或通过 OpenAI 官网首页进入。搜索结果里的“ChatGPT 中文版”大多是套壳站。", see: "页面是 OpenAI 的登录/注册页。" },
-      { title: "注册账号", body: "点 Sign up，用邮箱（Gmail/Outlook）或 Google/Microsoft 账号注册，设密码；按提示完成邮箱/手机号验证。没有可用手机号时，注册会卡在验证这一步；让家长协助或先用国内 AI，不要买共享号。", see: "进入 ChatGPT 对话界面。" },
-      { title: "先免费版试试", body: "免费版就能对话、上传文件、发图、联网搜索（有次数/模型限制）。底部输入框打字即可；需求多再考虑 Plus/Pro 订阅。", see: "在对话框发出第一句话并收到回答。" },
-      { title: "年龄与账号安全", body: "OpenAI 的服务条款有年龄要求（13+，部分地区/付费需 18+ 或父母同意，以官方条款为准）；未成年人注册通常需要监护人同意。不要用假生日或共享账号，容易被封。", see: "你能说出自己是否符合条款。" },
-      { title: "按条件对号入座（没卡 / 验证失败）", body: "<b>没有 VPN/VPS：</b>先判断 chatgpt.com 能不能打开，打不开就先用国内 AI。<br><b>没有 Gmail：</b>注册 Outlook 或使用 Microsoft/Google 第三方登录。<br><b>手机验证失败：</b>换一个官方支持的验证方式，或让家长协助；不要买共享号。<br><b>没有国际卡：</b>先用免费版；不要急着订阅，更不要找“代充/共享号”。月付费是后面的事，不是用上 AI 的前提。", see: "你能说出自己卡在哪一项、下一步做什么。" }
+      { title: "先判断：你能打开 chatgpt.com 吗", body: "在浏览器地址栏输入 <b>chatgpt.com</b> 回车。能看到 OpenAI/ChatGPT 的登录或注册页面 → 继续看下一步。打不开或一直转圈 → 当前网络到不了官网，这不是你的账号问题；<b>VPS 不等于 VPN</b>，买 VPS 不会自动让网页能打开。先用国内 AI（DeepSeek、通义、豆包、Kimi），或看《VPN 怎么选、怎么注册》解决网络后再回来。", see: "能打开 chatgpt.com 并看到 Log in / Sign up。" },
+      { title: "准备一个邮箱（没有 Gmail 也行）", body: "ChatGPT 注册页支持用邮箱或第三方账号注册，<b>通常不要求必须是 Gmail</b>。没有 Gmail 就先准备好 Outlook 邮箱：打开 outlook.com → 创建免费账户 → 按提示完成；邮箱地址记下来。详细步骤看《注册邮箱和 Google 账号（Gmail / Outlook 详细步骤）》。", see: "有一个能收邮件的邮箱地址（例如 name@outlook.com）。" },
+      { title: "点 Sign up 开始注册", body: "在官网首页点 <b>Sign up</b>（如果页面显示 Log in，找下面的 Sign up / Create account）。进入注册页后，优先选 <b>Continue with email</b> 或直接填邮箱。不要从搜索引擎广告、网盘“中文版”入口注册。", see: "地址栏是 chatgpt.com，页面要求填邮箱。" },
+      { title: "填邮箱、密码和验证码", body: "按页面顺序：<ul><li>填刚才准备好的邮箱 → Continue</li><li>设置密码（至少 12 位，大小写字母+数字，不与其他网站重复）→ Continue</li><li>去邮箱收验证码/验证链接：打开 Outlook 收件箱，找不到就看垃圾邮件；把验证码填回页面</li></ul>收不到验证码就等 1 分钟重发，或换时间再试。", see: "邮箱验证通过，页面进入“Tell us about you / 填写姓名”这一步。" },
+      { title: "填姓名和生日", body: "按页面填姓、名、出生日期。生日填真实信息；服务条款通常要求 13 岁以上，部分地区或付费功能要求 18 岁以上并需监护人同意。未成年先问家长；不要填假生日，可能会导致账号被限制。", see: "能进入下一步（手机验证或直接进入对话页）。" },
+      { title: "手机验证：要就按提示做", body: "如果页面要求手机号：选国家/地区 → 输入手机号 → 收短信 → 填验证码。没有可用手机号或收不到码：先问家长能不能协助，换时间再试；仍然无法通过时，注册会停在这一步，不要买接码号、共享号或让别人代注册。你这边的条件处理见《没 VPN、没 Gmail、没卡：用 AI 前先对号入座》。", see: "手机验证通过，页面进入 ChatGPT 主界面。" },
+      { title: "进入对话页，发第一句话", body: "看到聊天输入框（通常写 <b>Message ChatGPT</b> / 询问任何问题）后，输入：<b>你好，请用三句话介绍你自己。</b> 按回车或点发送。几秒内收到回答，就说明你成功用上 ChatGPT 了。", see: "输入框里发出消息，页面出现 ChatGPT 的回复。" },
+      { title: "免费版够用吗？先别急着付费", body: "免费版有对话次数和模型限制，但足够先试。找不到输入框、提示额度用完或要求升级：刷新页面、稍等重置，或用国内 AI 先做别的。没有国际卡没关系，<b>不要买共享号/代充</b>；需要 Plus 时再看《开通月付费订阅》和《绑卡、订阅和取消自动续费》。", see: "能用免费版完成一次对话，账号没有欠费。" },
+      { title: "还是卡住？按这一步对照", body: "<b>官网打不开：</b>看《没 VPN、没 Gmail、没卡》或《VPN 怎么选、怎么注册》。<br><b>没有 Gmail：</b>用 Outlook 邮箱；步骤见邮箱文章。<br><b>验证码收不到：</b>检查垃圾箱、等一会重发、让家长协助。<br><b>手机验证失败：</b>不要买接码号；先用国内 AI。<br><b>提示地区不可用：</b>以官网提示为准，这是网络/地区限制。", see: "能说出自己卡在哪一步以及对应的文章。" }
     ],
     stuck: ["没有 VPN/VPS，页面打不开？这是网络条件问题，先别买服务器，直接改用国内可访问的 AI。", "没有 Gmail？先用 Outlook 免费邮箱，或选择注册页上的 Microsoft/Google 登录。", "验证码收不到？换时间/换邮箱，或让家长协助；不要用来源不明的代注册/共享号。", "提示地区不可用？这是区域限制，以官方提示为准。"],
     quiz: "打开 chatgpt.com，确认页面是官方，然后找到登录入口。"
@@ -3465,6 +3474,7 @@ window.WB = {
           '<div id="homeSuggest" class="suggest-box"></div>' +
           '<div class="hot-links"><span>直接去：</span>' +
             '<a href="#/route/ai">先用上免费 AI</a>' +
+            '<a href="#/route/gpt">用上 ChatGPT</a>' +
             '<a href="#/route/dsh">配 DSH</a>' +
             '<a href="#/route/build">学建站</a>' +
             '<a href="#/article/netdisk-guide">网盘怎么用</a>' +
