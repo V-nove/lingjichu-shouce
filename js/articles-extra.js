@@ -69,7 +69,7 @@
   A("monthly-ai", {
     chapter: "ch11",
     title: "开通月付费订阅（ChatGPT Plus 等）",
-    summary: "月付是“用上 AI”的另一条路：怎么开、需要什么、怎么取消自动续费。",
+    summary: "怎么开通、需要什么条件、怎么取消自动续费。",
     time: "6 分钟",
     status: "ready",
     intro: "这里说的月付费，就是按月扣费的会员订阅，比如 ChatGPT Plus、Claude Pro、Gemini Advanced，以及国内平台的会员。",
@@ -151,7 +151,7 @@
   A("orca-ade", {
     chapter: "ch12",
     title: "Orca 是什么：多智能体编程工作台",
-    summary: "开源桌面 IDE，把多个编码智能体并排跑在各自的 git 工作树里。它不是什么、什么时候值得用。",
+    summary: "开源桌面 IDE：是什么、什么时候值得用。",
     time: "5 分钟",
     status: "ready",
     intro: "你用的 Orca 是给“已经会写代码、想同时用多个 AI 编程助手”的人准备的桌面 IDE，不是模型，也不是无代码工具。",
@@ -214,7 +214,7 @@
   A("safe-browsing", {
     chapter: "ch6",
     title: "浏览外网与隐私：日常怎样保护自己",
-    summary: "个人隐私、账号安全、工具的真实局限，以及接到自称网警/公安电话时怎样冷静应对。",
+    summary: "隐私、账号安全，以及接到自称网警/公安电话时怎么应对。",
     time: "6 分钟",
     status: "ready",
     intro: "没有任何工具能保证你“绝对安全”或“绝对不会被联系”。真正管用的是不碰违法内容、不泄露个人信息，遇到拿不准的要求时先停下来核实。",
