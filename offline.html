@@ -2965,6 +2965,123 @@ window.WB = {
     { when: "GitHub 下载页打不开", do: "换时间或网络，或让家长/同学帮忙下载官方安装包；不要从网盘群下载。", href: "#/article/vpn-register", linkText: "VPN 怎么选、怎么注册" }
   ];
 
+  /* 给偏薄的教程补具体操作步骤（追加到原文章末尾） */
+  WB.extraSteps = {
+    "claude-guide": [
+      { title: "具体注册步骤（claude.ai）", body: "1. 浏览器打开 <b>claude.ai</b>。2. 点 Sign up / Continue with email。3. 填邮箱（Outlook 也行）→ 收验证码 → 填姓名 → 设密码。4. 登录后按提示完成手机或其他验证（页面没要求就跳过）。5. 进入对话页，在输入框打一句话。打不开或收不到验证码就看《没 VPN、没 Gmail、没卡》和《VPN 怎么选、怎么注册》。", see: "能进入 Claude 对话输入框。" },
+      { title: "先试一个短任务", body: "把一段 200 字文章贴进去，问：“用 3 条总结，每条不超过 30 字。” 再试一次上传图片/文件（看免费版是否支持），问“图里有什么”。看页面提示的免费次数，用完可等重置或换别的 AI。", see: "收到总结，知道免费额度用在哪里。" }
+    ],
+    "agent-mcp": [
+      { title: "用一个具体例子理解 Agent", body: "你对 AI 说：“把这周作业文件的文件名列给我。”普通聊天 AI 只能回复文字；Agent 会：①判断需要工具 → ②调用工具（列目录）→ ③看结果 → ④回答你。MCP 是让 AI 能接上这些工具的接口规范，不是模型本身。", see: "能按“判断→调用工具→看结果→回答”说出循环。" },
+      { title: "在哪看到工具，怎么安全用", body: "在 DSH、Cursor 等客户端里找 <b>Settings → Tools / MCP</b>；只启用需要的工具。AI 要执行命令、改文件、联网前，先看权限请求里写的是什么；不要给它来源不明的脚本或密钥。没有工具时，聊天 AI 也能帮你写计划。", see: "能找到工具设置，并知道执行前要确认。" }
+    ],
+    "wifi-fix": [
+      { title: "先按顺序排查", body: "1. 用手机/另一台设备连同一个 Wi-Fi，判断是路由器还是电脑问题。<br>2. 路由器断电 30 秒再插上；<br>3. 电脑上“忘记此网络”后重新输入密码；<br>4. 靠近路由器；双频路由器可试 2.4GHz 或 5GHz；<br>5. 重启电脑。", see: "知道问题是单台设备还是整个 Wi-Fi。" },
+      { title: "Windows 上再看两处", body: "按 Win+R 输入 <b>cmd</b>；运行 <b>ipconfig</b> 记下“默认网关”，再运行 <b>ping 网关IP</b>。ping 不通多半是电脑到路由器这段的问题。到“设置 → 网络和 Internet → 更改适配器选项”禁用再启用 Wi-Fi。改 DNS 前先截图原设置；还不行就更新网卡驱动。", see: "能说出 ping 网关通不通，并知道下一步查路由器还是电脑。" }
+    ],
+    "ssh-login": [
+      { title: "第一次连接的完整过程", body: "PowerShell 输入 <b>ssh root@你的IP</b>（或 ubuntu@你的IP）→ 回车 → 第一次问 yes/no 输入 <b>yes</b> → 输密码（屏幕不显示是正常的）→ 看到 <b>root@主机名:~#</b>。试 <b>whoami</b>、<b>pwd</b>，最后 <b>exit</b> 退出。连不上先看安全组 22 和 IP。", see: "能登录、运行 whoami、再退出。" },
+      { title: "配置 SSH 密钥", body: "本地 PowerShell 运行 <b>ssh-keygen -t ed25519</b>，一路回车；公钥在 <b>%USERPROFILE%\\.ssh\\id_ed25519.pub</b>，用记事本打开复制整行。登录服务器后执行 <b>mkdir -p ~/.ssh</b>，把公钥内容追加到 <b>~/.ssh/authorized_keys</b>，再执行 <b>chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys</b>。新开窗口测试能免密登录后，再考虑关闭密码登录。", see: "新开 PowerShell 窗口能直接用密钥登录。" }
+    ],
+    "phone-pc-transfer": [
+      { title: "USB 连接（最快、最大）", body: "用能传数据的 USB 线连手机和电脑；手机解锁后，下拉通知栏把 USB 用途改为 <b>传输文件 / MTP</b>。Windows 打开“此电脑”，找到手机设备 → <b>Internal storage / DCIM</b>，复制照片到电脑文件夹。", see: "资源管理器里能看到手机里的照片文件。" },
+      { title: "不插线：微信 / 局域网 / 网盘", body: "少量文件：微信“文件传输助手”发给自己；同一 Wi-Fi：LocalSend 等局域网工具；大量备份：上传网盘后在电脑下载。注意微信有大小/时间限制；发完检查文件是否完整，重要文件保留原文件。", see: "能把一个文件从手机传到电脑并打开。" }
+    ],
+    "docker-basics": [
+      { title: "Windows 安装前检查", body: "需要 Windows 10/11 64 位；先在任务管理器→性能→CPU 看“虚拟化”是否已启用。没有就进 BIOS 开启。然后管理员 PowerShell 运行 <b>wsl --install</b>，重启；再装 Docker Desktop。装完打开终端运行 <b>docker --version</b>。", see: "docker --version 能输出版本号。" },
+      { title: "跑第一个容器并管理", body: "运行 <b>docker run hello-world</b>；再试 <b>docker ps -a</b> 看容器列表，<b>docker images</b> 看镜像，<b>docker stop 容器ID</b> 停止，<b>docker rm 容器ID</b> 删除。报权限错误时按官方文档把用户加入 docker 组，或临时用 sudo。", see: "能运行 hello-world，并找到、停止、删除一个容器。" }
+    ],
+    "popup-ads": [
+      { title: "先判断弹窗从哪来", body: "只在浏览器里出现 → 可能是网站通知或浏览器插件；桌面任意时候都出现 → 某个软件。浏览器里到“站点设置 → 通知”关掉可疑网站的通知，删掉不认识的插件。", see: "知道弹窗是浏览器还是桌面程序出来的。" },
+      { title: "关掉桌面弹窗", body: "按 Ctrl+Shift+Esc 打开任务管理器 → “启动应用”禁用不认识的程序；到“设置 → 应用 → 已安装的应用”卸载最近装的陌生软件；用 Windows Defender 全盘扫描；还不行就重置浏览器。", see: "重启后弹窗明显减少或消失。" }
+    ],
+    "api-platforms": [
+      { title: "拿到 API Key 和 Base URL", body: "1. 登录平台，打开 <b>API Keys / 密钥管理</b> → 新建 Key → 立刻复制保存（通常只显示一次）。<br>2. 在文档的“快速开始”页复制 <b>Base URL</b> 和模型名。<br>3. OpenAI 兼容接口的地址常以 <b>/v1</b> 结尾；按文档原样填，不要自行加斜杠。<br>4. 先用免费额度；没卡先不要充值大额。", see: "有 Key、Base URL、模型名三样，并知道它们填在哪里。" },
+      { title: "看平台页时要看什么", body: "看四栏：<b>模型列表</b>（支不支持你要的模型）、<b>价格单位</b>（每千还是每百万 Token）、<b>免费额度</b>、<b>限速/并发</b>。同样的模型名在不同平台可能价格不同。", see: "能在平台文档找到模型名和计费单位。" }
+    ],
+    "search-skills": [
+      { title: "先记住五个搜索写法", body: "在搜索框里用：<ul><li><b>\"完整短语\"</b>：要求出现原话</li><li><b>site:gov.cn 关键词</b>：只搜某个网站</li><li><b>filetype:pdf 报告</b>：只找 PDF</li><li><b>关键词 -广告</b>：排除一个词</li><li><b>关键词 OR 同义词</b>：任一个</li></ul>", see: "能写出两条带运算符的搜索。" },
+      { title: "怎么搜才更快", body: "先想你要找的具体东西（“Windows 打印预览 灰色”“某个错误码”），把报错原文复制进搜索；优先点官方文档；看到广告标识别点；结果少就删词，结果太多就加限定词。", see: "能根据结果数量调整搜索词。" }
+    ],
+    "pdf-basics": [
+      { title: "合并/拆分 PDF", body: "用可信的免费工具（如 PDF24）：打开“Merge PDF”→ 按顺序添加文件 → 保存；拆分选“Split PDF”→ 填页码范围（如 1-3）→ 保存。处理后打开检查页数和顺序。", see: "得到合并或拆分后的 PDF，页数正确。" },
+      { title: "转 Word 和扫描件", body: "Word 可直接“另存为 PDF”。PDF 转 Word 用工具的“PDF to Word”，转换后检查字体、表格和分页；扫描件图片里的字不能直接转，需要 OCR。没软件时用“打印 → Microsoft Print to PDF”。", see: "知道扫描件为什么需要 OCR。" }
+    ],
+    "github-register": [
+      { title: "注册的具体步骤", body: "1. 浏览器打开 <b>github.com</b> → 点 Sign up。<br>2. 填用户名（英文/数字/连字符）、邮箱（没有 Gmail 用 Outlook）、密码。<br>3. 点 Create account，完成邮箱/设备验证。<br>4. 选择 <b>Free</b> 免费计划，跳过调查；去邮箱点验证链接。<br>5. 登录后进入首页。打不开就先看《VPN 怎么选、怎么注册》；不要买代注册。", see: "能看到 GitHub 首页与自己的头像/仓库列表。" },
+      { title: "开启两步验证", body: "点右上角头像 → <b>Settings → Password and authentication → Two-factor authentication → Enable 2FA</b>。用手机验证器 App 扫码，输入 6 位码；保存恢复码到离线文件。不要把验证码发给别人。", see: "登录时会要求验证器 6 位码，并且恢复了恢复码。" }
+    ],
+    "game-errors": [
+      { title: "先看报错和平台", body: "把完整报错抄下来。Steam：右键游戏 → 属性 → 已安装文件 → <b>验证文件完整性</b>；Epic 同样有“验证”。检查电脑是否达到最低配置；路径不要有中文；右键以管理员运行。", see: "知道错误发生在启动、登录还是进入游戏时。" },
+      { title: "运行库和驱动", body: "缺 dll 时不要从“DLL 下载站”抓文件；装微软官方的 <b>VC++ Redistributable</b> 和 DirectX；显卡驱动从 NVIDIA/AMD/Intel 官网更新。还不行就关掉录屏/覆盖层，搜索“游戏名 + 报错码”。", see: "能说出版本、错误码和试过哪些修复。" }
+    ],
+    "what-is-llm": [
+      { title: "用一个例子认识 Token 和上下文", body: "把“帮我写一份三天的旅游计划”发给 AI，再追问“把第二天改成下雨备选”。AI 之所以记得，是因为对话上下文一起送进去了；话题太长时它会忘掉旧内容，这时把要求重新整理成一小段。", see: "知道上下文变长会占用 Token、可能超出窗口。" },
+      { title: "自己试一次提示词", body: "分别发送“写个旅游计划”和“写给第一次去上海的大学生，3 天，每天 4 个地点，用表格”。比较两份回答；后者更具体，是因为目标、读者和格式更清楚。", see: "能说出第二个提示词多了哪些信息。" }
+    ],
+    "video-formats": [
+      { title: "mp4 / mkv 打不开怎么办", body: "先装 <b>VLC</b> 播放器，直接打开文件；还是不行就转换：用 <b>HandBrake</b> 选源文件 → 预设 Fast 1080p30 → 格式 MP4 → Video 选 H.264 → Audio 选 AAC → Start。转完检查声音和字幕。", see: "得到能播放的 mp4 文件。" },
+      { title: "记住容器不等于编码", body: "MP4/MKV 是“盒子”，里面装着视频编码（H.264/H.265）和音频编码（AAC）。“打不开”可能是播放器不支持编码，不一定是文件坏了；能播就别转，转换会花时间并可能损失画质。", see: "知道转格式是转编码/容器，不是改后缀。" }
+    ],
+    "note-apps": [
+      { title: "Obsidian 第一次设置", body: "下载安装 Obsidian → 点 Create new vault → 选一个空文件夹（如 Documents\\notes）→ 创建。新建笔记，文件名就是标题；内容用 Markdown：<b># 标题</b>、<b>- 列表</b>。笔记保存在本地，定期复制整个文件夹备份。", see: "能新建一篇笔记并在文件夹里找到 .md 文件。" },
+      { title: "Notion 和本地笔记的区别", body: "Notion 是云端工作区，需要注册和联网，适合多人协作；没账号/网络不通就先用系统便签或 Obsidian。不要把密码、身份证照片、API Key 放进笔记。", see: "能按“要不要联网/协作”选一个工具。" }
+    ],
+    "batch-rename": [
+      { title: "先备份，再用 PowerShell 批量改", body: "先复制一份整个文件夹。打开 PowerShell，<b>cd</b> 到文件夹；先运行 <b>Get-ChildItem *.jpg | Select-Object Name</b> 看会改哪些，再运行 <b>Get-ChildItem *.jpg | Rename-Item -NewName { \"trip_\" + $_.Name }</b>。", see: "文件名全部加上了前缀，原文件有备份。" },
+      { title: "更直观的图形工具", body: "如果不想敲命令，用微软 <b>PowerToys</b> 的 PowerRename：右键文件 → 打开 PowerRename → 填查找/替换或正则 → 勾选 <b>Preview</b> 预览 → Apply。改完翻看文件列表，确认没有覆盖或漏改。", see: "能在执行前看到重命名预览。" }
+    ],
+    "office-basics": [
+      { title: "三个小任务练手", body: "<ul><li><b>Word</b>：写一页自我介绍，加一级标题、项目符号和页码，然后另存为 PDF。</li><li><b>Excel</b>：做 5 行开支表（日期/项目/金额），用 SUM 算合计，给金额列设格式。</li><li><b>PPT</b>：做 3 页（封面/目录/总结），每页只放一个重点。</li></ul>", see: "能完成并保存一个 PDF、一个表格、一个 3 页 PPT。" }
+    ],
+    "phishing": [
+      { title: "看域名和链接，不看页面好不好看", body: "鼠标停在链接上（不点），浏览器左下角会显示真实网址；重点看主域名，例如 <b>github.com</b> 不是 <b>github-login.xyz</b>。有小锁只说明加密，不代表可信；搜索结果广告也要核对官网。", see: "能指出一个链接的真实域名。" },
+      { title: "要输密码或下载时先停一下", body: "银行/平台不会在陌生链接里催你填密码或验证码；下载软件从官网/应用商店。已经输入过：马上改密码、开启 2FA、检查登录设备；已经下载并运行：断网、扫描、保留报错。", see: "能说出“先核实官方、改密码、开 2FA”三步。" }
+    ],
+    "edge-basics": [
+      { title: "地址栏和标签页快捷键", body: "<ul><li><b>Ctrl+L</b>：回到地址栏</li><li><b>Ctrl+T</b>：新标签页；<b>Ctrl+Shift+T</b> 恢复刚关闭的标签</li><li><b>Ctrl+Tab</b>：切换标签；<b>Ctrl+W</b> 关闭当前标签</li><li><b>Ctrl+J</b>：打开下载；<b>Ctrl+D</b>：收藏当前页面</li><li><b>F5</b>：刷新</li></ul>", see: "能不看鼠标完成新建、切换、恢复标签页。" },
+      { title: "下载的文件放哪儿", body: "按 <b>Ctrl+J</b> 看下载列表，点文件旁的“在文件夹中显示”；Edge 默认下载到“下载”文件夹。找不到文件就回这个列表点“在文件夹中显示”，不要直接运行名字奇怪的 .exe。", see: "能在下载列表找到文件并打开所在文件夹。" }
+    ],
+    "shopping-fraud": [
+      { title: "交易时守住平台", body: "看卖家注册时间、评价、历史交易；聊天和付款都在平台里完成，不点陌生二维码/链接，不私下转账。发货前确认地址和商品细节；收到后尽快检查，有问题在平台内申请售后并保留聊天/订单截图。", see: "能说出“不脱离平台付款、保留截图”两条。" },
+      { title: "卖东西也别泄露信息", body: "商品照片不要露出身份证、银行卡、门牌号、快递单上的完整手机号；面交选公共场所并让人陪同；扫码收款时核对到账再交货。", see: "能列出一个卖东西时要遮掉的信息。" }
+    ],
+    "password-2fa": [
+      { title: "用 Bitwarden 生成和保存密码", body: "从官网安装 Bitwarden → 创建账号 → 设一个强主密码。添加登录项：填网站、用户名，点“生成密码”设 16 位以上随机密码并保存。以后用它自动填充；主密码和恢复码要离线备份。", see: "能在 Bitwarden 里生成并保存一个随机密码。" },
+      { title: "开 2FA 并保存恢复码", body: "在重要账号设置里找“两步验证/2FA”→ 选验证器 App → 扫二维码 → 输入 6 位码 → 保存恢复码（抄纸上或离线文件）。不要把验证码发给任何人。", see: "登录时会要求 6 位验证码，并能找到恢复码。" }
+    ],
+    "terminal-basics": [
+      { title: "六个命令，一个个试", body: "<ul><li><b>pwd</b>（或 Get-Location）：现在在哪</li><li><b>dir</b>：看当前文件夹的文件</li><li><b>cd 文件夹名</b>：进入文件夹；<b>cd ..</b> 返回上一层</li><li><b>mkdir 新文件夹</b>：新建目录</li><li><b>copy 源 目标</b>：复制文件</li><li><b>del 文件名</b>：删除文件（先确认）</li></ul>路径有空格就加英文引号。", see: "能在用户目录里新建文件夹、进入、列出文件。" }
+    ],
+    "pc-no-sound": [
+      { title: "先确认设备和音量", body: "点任务栏右下角音量图标 → 看输出设备是不是你的耳机/音箱 → 取消静音、调高音量；打开“音量合成器”看浏览器/播放器是否被单独静音；换一个耳机或插孔试，确认不是硬件没声音。", see: "音量合成器里对应程序没有静音。" },
+      { title: "驱动和音频服务", body: "设备管理器 → 声音、视频和游戏控制器 → 看有没有黄色感叹号；右键更新驱动或去主板/电脑品牌官网下载。还不行就重启 Windows Audio 服务（服务 → Windows Audio → 重新启动），再播放测试音。", see: "测试音能听到，设备管理器没有感叹号。" }
+    ],
+    "china-ai-difficulty": [
+      { title: "按条件直接跳到对应文章", body: "打不开官网 → 看《没 VPN、没 Gmail、没卡》和《VPN 怎么选、怎么注册》；没有 Google 账号 → 看《注册邮箱和 Google 账号》；没有国际卡 → 先看免费版；验证码收不到 → 换时间/换邮箱，让家长协助。不要买共享号。", see: "能说出自己卡在哪一项、下一步看哪篇。" }
+    ],
+    "desktop-beautify": [
+      { title: "安全美化的顺序", body: "先到“设置 → 个性化”换壁纸、主题、任务栏颜色；需要动态壁纸再装常见工具（如 Wallpaper Engine），从官方渠道下载。不要装“一键优化/去广告大师”之类工具，它们可能改注册表或弹广告；改之前创建还原点。", see: "完成一次壁纸/主题修改，知道在哪里恢复默认。" }
+    ],
+    "file-wont-open": [
+      { title: "按文件类型处理", body: "<ul><li>压缩包（zip/rar/7z）→ 先解压再打开；</li><li>docx/xlsx/pptx → 用 Word/WPS 或网页版；</li><li>PDF → 用 PDF 阅读器；</li><li>mp4/mkv → 换 VLC 播放器；</li><li>来源不明的 .exe/.bat → 不要双击。</li></ul>先看文件后缀，再双击；不确定就把文件类型和报错一起搜索/AI 询问。", see: "能说出文件后缀和该用哪个软件打开。" }
+    ],
+    "edge-extensions": [
+      { title: "装一个去广告插件试试", body: "打开 Edge 菜单 → 扩展 → 获取 Microsoft Edge 扩展；搜索 <b>uBlock Origin</b> → 获取 → 添加扩展 → 固定到工具栏。只从官方商店装；插件请求权限时看清它要读哪些网站数据。商店打不开就先跳过，不要从陌生群下 .crx。", see: "工具栏出现插件图标，刷新一个广告多的页面看效果。" }
+    ],
+    "slow-pc": [
+      { title: "按顺序排查，不要先装“优化大师”", body: "按 <b>Ctrl+Shift+Esc</b> 开任务管理器 → 按 CPU/内存/磁盘排序，找出占用高的程序；在“启动应用”里禁用不需要的开机启动项；卸载不用的软件；清理 C 盘到至少留 15% 空闲；检查是否内存不足（8GB 以下开很多网页会卡）或机械硬盘老化。", see: "知道当前是 CPU、内存还是磁盘占用高。" }
+    ],
+    "screenshot-record": [
+      { title: "截图：Win+Shift+S", body: "按 <b>Win+Shift+S</b> → 拖动选择区域 → 自动复制到剪贴板并在右下角弹出通知；点通知可编辑/保存。也可以打开“截图工具”选择矩形、窗口、全屏。保存后确认文件在“图片/Screenshots”。", see: "截取一块屏幕并保存成 PNG。" },
+      { title: "录屏：Win+Alt+R", body: "按 <b>Win+Alt+R</b> 开始/停止录制（Xbox Game Bar）；视频保存在“视频/捕获”。先录 5 秒并播放，确认有画面和声音；要录系统声音，在 Game Bar 设置里选混音。录制游戏/桌面也可以用 OBS。", see: "得到一段能播放、有声音的录屏 MP4。" }
+    ]
+  };
+  Object.keys(WB.extraSteps).forEach(function (id) {
+    var a = WB.articles[id];
+    if (a) a.steps = (a.steps || []).concat(WB.extraSteps[id]);
+  });
+
   /* 核对信息与人工实测清单 */
   WB.verify = {
     "first-ai": {
