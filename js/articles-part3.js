@@ -48,7 +48,7 @@
   A("terminal-basics", {
     chapter: "ch14",
     title: "命令行入门：PowerShell 里的常用命令",
-    summary: "打开终端，认识 cd、dir、mkdir、copy、rm，别怕黑框。",
+    summary: "打开终端，认识 cd、dir、mkdir、copy、rm 等常用命令。",
     time: "6 分钟",
     result: "能在 PowerShell 里进文件夹、看文件、建文件夹、运行脚本。",
     keywords: ["命令行", "PowerShell", "终端", "cd", "dir", "mkdir"],
