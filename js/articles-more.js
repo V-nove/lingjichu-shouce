@@ -63,7 +63,7 @@
       { title: "克隆和看状态", body: "<b>git clone 仓库地址</b> 把仓库下到本地；<b>cd 仓库文件夹</b> 进去；<b>git status</b> 看改了哪些文件；<b>git log --oneline</b> 看提交历史。", see: "本地出现仓库文件夹，git status 显示分支名。" },
       { title: "修改并提交", body: "改完文件后：<b>git add .</b>（暂存所有修改）→ <b>git commit -m &quot;改了什么&quot;</b>（提交到本地）→ <b>git push</b>（推到 GitHub）。第一次 push 会要求登录 GitHub 或配置 SSH/Token。", see: "GitHub 网页上出现你刚才的提交。" },
       { title: "分支和 PR", body: "<b>git checkout -b test</b> 新建并切到分支；改完提交后 <b>git push -u origin test</b>；在 GitHub 上提 <b>Pull Request</b> 请求合并。切回主分支：<b>git checkout main</b>。", see: "GitHub 上能看到你的分支和 PR。" },
-      { title: "别怕出错", body: "重要改动先开分支；不确定就 <b>git status</b> 看看；别用 <b>git push --force</b> 覆盖别人；冲突时先搜/问 AI，把报错完整贴给它。", see: "知道遇到问题该怎么查。" }
+      { title: "出错了怎么办", body: "重要改动先开分支；不确定就 <b>git status</b> 看看；不要用 <b>git push --force</b> 覆盖别人；冲突时先搜/问 AI，把报错完整贴给它。", see: "知道遇到问题该怎么查。" }
     ],
     stuck: ["提示 “Please tell me who you are”？先做第 2 步的 user.name/user.email 配置。", "push 被拒？先 git pull 同步，再 push。", "克隆很慢？网络问题，换时间或检查仓库地址。"],
     quiz: "克隆一个公开仓库，看看 git status 和 git log --oneline。"
