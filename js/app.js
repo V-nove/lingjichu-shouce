@@ -380,6 +380,13 @@
 
     var nextLabel = nextA ? ("我做到了，下一步：" + nextA.title + " →") : "我做到了，完成这篇 →";
 
+    var cond = WB.conditions && WB.conditions[id];
+    var condHtml = (cond && cond.length)
+      ? '<div class="box cond-box"><h3>先对号入座：缺条件怎么办</h3><ul class="small">' +
+        cond.map(function (x) { return '<li><b>' + esc(x.when) + '</b>：' + esc(x["do"]) + '</li>'; }).join("") +
+        '</ul></div>'
+      : "";
+
     var v = WB.verify && WB.verify[id];
     var verifyHtml = "";
     if (v) {
@@ -398,6 +405,7 @@
       (r ? '<div class="article-progress"><div class="progress-label"><span>路线：' + esc(r.title) + "（第 " + (routePos + 1) + " / " + r.steps.length + " 篇）</span><span id=\"apLabel\">" + doneSteps + " / " + total + " 步</span></div>" +
         '<div class="progress"><i id="apBar" style="width:' + pct + '%"></i></div></div>' : "") +
       '<div class="intro-box"><div>这篇是干嘛的：' + esc(a.intro || "") + '</div><div class="result">做完这篇你会：' + esc(a.result || "") + "</div></div>" +
+      condHtml +
       verifyHtml +
       (a.todoNote ? '<div class="box" style="border-color:var(--warn);background:var(--warn-soft)"><b>注意：</b>' + esc(a.todoNote) + "</div>" : "") +
       stepsHtml +
