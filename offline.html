@@ -1415,7 +1415,7 @@ window.WB = {
   A("email-google", {
     chapter: "ch6",
     title: "注册邮箱和 Google 账号（没有 Gmail 也能用很多服务）",
-    summary: "邮箱是什么、怎么注册 Outlook/Gmail；没有 Gmail 怎么注册 ChatGPT 等网站，Google 账号到底什么时候才必须有。",
+    summary: "怎么注册 Outlook/Gmail；没有 Gmail 时该换什么。",
     time: "8 分钟",
     result: "有一个能收邮件、能登录各种服务的邮箱；知道没有 Gmail 时该换 Outlook 还是必须注册 Google 账号。",
     keywords: ["邮箱", "Gmail", "Google", "谷歌邮箱", "没有Gmail", "没有谷歌邮箱", "Outlook", "注册", "验证码"],
@@ -1726,7 +1726,7 @@ window.WB = {
   A("gemini-guide", {
     chapter: "ch10",
     title: "Gemini 怎么用（不用绑卡也能试）",
-    summary: "从 Google 账号登录到发出第一句话；Gemini 网页、App、AI Studio 的差别。",
+    summary: "Google 账号登录、免费版，以及网页/App/AI Studio 的区别。",
     time: "6 分钟",
     result: "能用 Google 账号用上 Gemini 免费版，知道哪些情况要继续付费。",
     keywords: ["Gemini", "Google", "AI Studio", "国外AI", "注册", "年龄"],
@@ -1853,7 +1853,7 @@ window.WB = {
   A("dsh-install", {
     chapter: "ch11",
     title: "DSH（DeepSeek Harness）怎么装、怎么跑起来",
-    summary: "从官方下载、首次运行到配置模型、选择工作区，跟着做就行。",
+    summary: "官方下载、首次运行、配置模型和工作区。",
     time: "10 分钟",
     result: "能装上 DSH，填好自己的 API Key，选工作区并发出第一句话。",
     keywords: ["DSH", "DeepSeek Harness", "安装", "下载", "配置 API Key", "工作区", "模型"],
@@ -1978,7 +1978,7 @@ window.WB = {
   A("readme", {
     chapter: "ch14",
     title: "看懂 GitHub 仓库页面和 README",
-    summary: "README、Star、Fork、Issue、Releases、clone/下载 zip，都是什么意思。",
+    summary: "README、Star、Fork、Issue、Releases、clone/下载 zip。",
     time: "6 分钟",
     result: "看到一个 GitHub 项目，知道怎么读、怎么下载、怎么判断靠不靠谱。",
     keywords: ["GitHub", "README", "Release", "clone", "下载", "Star", "Fork", "Issue"],
@@ -2158,7 +2158,7 @@ window.WB = {
   A("selfhost", {
     chapter: "ch16",
     title: "自建博客和网盘（入门路线）",
-    summary: "WordPress / Hugo 博客，Nextcloud / Alist 网盘，Docker 部署思路。",
+    summary: "WordPress/Hugo 博客、Nextcloud/Alist 网盘、Docker 部署。",
     time: "8 分钟",
     result: "知道自建服务大概怎么搭，能跟着教程在 VPS 上跑起一个服务。",
     keywords: ["自建", "博客", "网盘", "Nextcloud", "Alist", "WordPress", "Docker"],
@@ -2389,7 +2389,7 @@ window.WB = {
   A("monthly-ai", {
     chapter: "ch11",
     title: "开通月付费订阅（ChatGPT Plus 等）",
-    summary: "月付是“用上 AI”的另一条路：怎么开、需要什么、怎么取消自动续费。",
+    summary: "怎么开通、需要什么条件、怎么取消自动续费。",
     time: "6 分钟",
     status: "ready",
     intro: "这里说的月付费，就是按月扣费的会员订阅，比如 ChatGPT Plus、Claude Pro、Gemini Advanced，以及国内平台的会员。",
@@ -2471,7 +2471,7 @@ window.WB = {
   A("orca-ade", {
     chapter: "ch12",
     title: "Orca 是什么：多智能体编程工作台",
-    summary: "开源桌面 IDE，把多个编码智能体并排跑在各自的 git 工作树里。它不是什么、什么时候值得用。",
+    summary: "开源桌面 IDE：是什么、什么时候值得用。",
     time: "5 分钟",
     status: "ready",
     intro: "你用的 Orca 是给“已经会写代码、想同时用多个 AI 编程助手”的人准备的桌面 IDE，不是模型，也不是无代码工具。",
@@ -2534,7 +2534,7 @@ window.WB = {
   A("safe-browsing", {
     chapter: "ch6",
     title: "浏览外网与隐私：日常怎样保护自己",
-    summary: "个人隐私、账号安全、工具的真实局限，以及接到自称网警/公安电话时怎样冷静应对。",
+    summary: "隐私、账号安全，以及接到自称网警/公安电话时怎么应对。",
     time: "6 分钟",
     status: "ready",
     intro: "没有任何工具能保证你“绝对安全”或“绝对不会被联系”。真正管用的是不碰违法内容、不泄露个人信息，遇到拿不准的要求时先停下来核实。",
@@ -3888,7 +3888,6 @@ window.WB = {
       '<div class="article-meta">' + meta + "</div></div>" +
       (r ? '<div class="article-progress"><div class="progress-label"><span>路线：' + esc(r.title) + "（第 " + (routePos + 1) + " / " + r.steps.length + " 篇）</span><span id=\"apLabel\">" + doneSteps + " / " + total + " 步</span></div>" +
         '<div class="progress"><i id="apBar" style="width:' + pct + '%"></i></div></div>' : "") +
-      '<div class="intro-box"><div>这篇是干嘛的：' + esc(a.intro || "") + '</div><div class="result">做完这篇你会：' + esc(a.result || "") + "</div></div>" +
       condHtml +
       verifyHtml +
       (a.todoNote ? '<div class="box" style="border-color:var(--warn);background:var(--warn-soft)"><b>注意：</b>' + esc(a.todoNote) + "</div>" : "") +
