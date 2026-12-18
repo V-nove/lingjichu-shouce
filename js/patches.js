@@ -12,7 +12,7 @@
     ch7: ["office-basics", "screenshot-record", "note-apps", "everything-search", "software-install"],
     ch8: ["slow-pc", "popup-ads", "file-wont-open", "pc-no-sound"],
     ch9: ["what-is-llm", "prompt-basics", "models-compare", "web-app-api", "first-ai", "ask-ai"],
-    ch10: ["chatgpt-guide", "gemini-guide", "claude-guide", "china-ai-difficulty", "minors-ai"],
+    ch10: ["ai-conditions", "chatgpt-guide", "gemini-guide", "claude-guide", "china-ai-difficulty", "minors-ai"],
     ch11: ["api-key", "dsh-install", "monthly-ai", "api-relay", "api-platforms", "balance-billing", "subscription-cancel"],
     ch12: ["ollama-local", "ai-image-tools", "ai-video-tools", "ai-coding-tools", "orca-ade", "ai-writing"],
     ch13: ["ask-ai"],
@@ -41,7 +41,7 @@
   });
 
   WB.site.version = "0.3.0";
-  WB.site.updated = "2026-12-17";
+  WB.site.updated = "2026-12-18";
   if (!WB.site.feedback) WB.site.feedback = {};
   WB.site.feedback.endpoint = "/api/feedback";
 
