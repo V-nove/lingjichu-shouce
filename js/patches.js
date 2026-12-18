@@ -73,10 +73,10 @@
     ],
     "gemini-guide": [
       { when: "没有 Google 账号", do: "Gemini 需要 Google 账号；先看邮箱文章注册，实在注册不了就先用 ChatGPT（能打开的话）或国内 AI。" },
-      { when: "gemini.google.com 打不开", do: "这是网络条件限制，先用国内 AI；不要为了它先买 VPS。" }
+      { when: "gemini.google.com 打不开", do: "这是网络条件限制，先用国内 AI；不要为了它先买 VPS。", href: "#/article/vpn-register", linkText: "VPN 怎么选、怎么注册" }
     ],
     "claude-guide": [
-      { when: "打不开或收不到验证码", do: "这是网络/地区限制；先用国内 AI 或能打开的 ChatGPT，不要买共享号。" },
+      { when: "打不开或收不到验证码", do: "这是网络/地区限制；先用国内 AI 或能打开的 ChatGPT，不要买共享号。", href: "#/article/vpn-register", linkText: "VPN 怎么选、怎么注册" },
       { when: "没有国外手机号", do: "注册可能卡在手机验证；先不要继续试，改用其他能注册的平台或让家长协助。" }
     ],
     "monthly-ai": [
@@ -92,7 +92,7 @@
       { when: "没余额 / 没卡", do: "先用平台的免费额度和网页版；免费额度用完再考虑充值，不要为了学习先充大额。" }
     ],
     "api-platforms": [
-      { when: "没有外币卡 / 国外平台打不开", do: "选国内平台（如硅基流动）或支持免费额度的平台；文章里的平台以当前页面为准。" },
+      { when: "没有外币卡 / 国外平台打不开", do: "选国内平台（如硅基流动）或支持免费额度的平台；文章里的平台以当前页面为准。", href: "#/article/vpn-register", linkText: "VPN 怎么选、怎么注册" },
       { when: "分不清 Base URL 和模型名", do: "回平台文档复制；先看《各家 API 平台对比》和《API 调用入门》，不要猜。" }
     ],
     "balance-billing": [
@@ -110,15 +110,18 @@
     ],
     "ai-image-tools": [
       { when: "没有账号或免费额度用完", do: "换一个支持免费额度的网页工具，或等额度恢复；不订阅也能先学提示词。" },
-      { when: "电脑没有 NVIDIA 显卡", do: "用网页工具；本地 Stable Diffusion/ComfyUI 对显卡要求高，先别硬装。" }
+      { when: "电脑没有 NVIDIA 显卡", do: "用网页工具；本地 Stable Diffusion/ComfyUI 对显卡要求高，先别硬装。" },
+      { when: "Midjourney 等国外工具打不开", do: "用即梦、可灵、Liblib 等国内可访问的网页工具。", href: "#/article/vpn-register", linkText: "VPN 怎么选、怎么注册" }
     ],
     "ai-video-tools": [
       { when: "没有账号 / 额度用完", do: "用免费额度或剪映；先学提示词和分镜，不用先买会员。" },
-      { when: "电脑配置低", do: "用在线工具，本地生成视频门槛高；不要为了这个先换电脑。" }
+      { when: "电脑配置低", do: "用在线工具，本地生成视频门槛高；不要为了这个先换电脑。" },
+      { when: "Runway 等国外工具打不开", do: "用即梦、可灵或剪映。", href: "#/article/vpn-register", linkText: "VPN 怎么选、怎么注册" }
     ],
     "ai-coding-tools": [
       { when: "没有信用卡 / 不想订阅", do: "先用免费额度，或 VS Code + Ollama/DeepSeek API；不买贵套餐也能学。" },
-      { when: "没有编程基础", do: "先看 HTML/CSS/JS 或 Python 入门；AI 写的代码要能看懂和验证。" }
+      { when: "没有编程基础", do: "先看 HTML/CSS/JS 或 Python 入门；AI 写的代码要能看懂和验证。" },
+      { when: "Cursor / Copilot 登录不上或服务打不开", do: "先用免费额度，或换用 VS Code + Ollama / DeepSeek API。", href: "#/article/vpn-register", linkText: "VPN 怎么选、怎么注册" }
     ],
     "orca-ade": [
       { when: "没装 Claude Code / Codex / 没有 API Key", do: "暂时不用 Orca；先用普通 IDE 或免费模型学基础，不要为了它先买订阅。" },
@@ -128,7 +131,7 @@
       { when: "没有 AI 账号或不想付费", do: "先看《3 分钟用上免费 AI》，用国内免费网页版；做 PPT/写作不必先订阅。" }
     ],
     "github-register": [
-      { when: "GitHub 打不开", do: "网络不稳定；换时间或网络再试，先学本地 Git 也可以，不要买代注册。" },
+      { when: "GitHub 打不开", do: "网络不稳定；换时间或网络再试，先学本地 Git 也可以，不要买代注册。", href: "#/article/vpn-register", linkText: "VPN 怎么选、怎么注册" },
       { when: "没有 Gmail", do: "GitHub 可用 Outlook/QQ 等邮箱收验证码（以注册页为准）；先看《注册邮箱和 Google 账号》。" }
     ],
     "git-basics": [
@@ -140,11 +143,11 @@
     ],
     "github-pages": [
       { when: "没有 GitHub 账号", do: "先看《GitHub 注册》；GitHub Pages 免费但仓库要设为公开。" },
-      { when: "国内访问慢 / 打不开", do: "换 Cloudflare Pages、CloudBase 等免费托管；不要先花钱买服务器。" }
+      { when: "国内访问慢 / 打不开", do: "换 Cloudflare Pages、CloudBase 等免费托管；不要先花钱买服务器。", href: "#/article/vpn-register", linkText: "VPN 怎么选、怎么注册" }
     ],
     "cloudflare-pages": [
       { when: "没有 Cloudflare 账号", do: "免费注册不用绑卡；收不到验证邮件就换 Outlook 邮箱或换时间再试。" },
-      { when: "pages.dev 国内打不开", do: "换 CloudBase 或 GitHub Pages；Cloudflare 不保证国内所有网络都能访问。" }
+      { when: "pages.dev 国内打不开", do: "换 CloudBase 或 GitHub Pages；Cloudflare 不保证国内所有网络都能访问。", href: "#/article/vpn-register", linkText: "VPN 怎么选、怎么注册" }
     ],
     "domain-dns": [
       { when: "不买域名 / 未成年 / 没卡", do: "先用平台免费子域名（github.io、pages.dev、tcloudbaseapp.com）；不买域名也能上线。" },
@@ -229,10 +232,12 @@
       { when: "磁盘空间不够", do: "先看文件大小并清理，别下载来源不明的程序。" }
     ],
     "proxy-vpn-vps": [
-      { when: "不打算买任何服务", do: "这三样不是上网的必需品；先理解概念，教程和国内 AI 在当前网络也能完成。" }
+      { when: "不打算买任何服务", do: "这三样不是上网的必需品；先理解概念，教程和国内 AI 在当前网络也能完成。" },
+      { when: "想了解具体怎么注册 VPN", do: "看这篇。", href: "#/article/vpn-register", linkText: "VPN 怎么选、怎么注册" }
     ],
     "vpn-vps-pick": [
-      { when: "没有预算 / 没卡", do: "先别买；先用本地电脑和国内免费 AI，VPN/VPS 都是进阶工具。" }
+      { when: "没有预算 / 没卡", do: "先别买；先用本地电脑和国内免费 AI，VPN/VPS 都是进阶工具。" },
+      { when: "想了解具体怎么注册 VPN", do: "看这篇。", href: "#/article/vpn-register", linkText: "VPN 怎么选、怎么注册" }
     ]
   };
 
